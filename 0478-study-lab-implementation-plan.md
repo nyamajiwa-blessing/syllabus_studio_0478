@@ -1,9 +1,9 @@
-# 0478 Study Lab — Implementation Plan
+# SyllabusStudio-0478 — Implementation Plan
 
-**Product:** Desktop app (Tauri 2) with eight interactive learning tools for Cambridge IGCSE Computer Science 0478 (syllabus for 2026–2028 exams, version 6)
+**Product:** Desktop app (Tauri 2) with nine interactive learning tools for Cambridge IGCSE Computer Science 0478 (syllabus for 2026–2028 exams, version 6)
 **Targets:** Windows 10/11 (x64) and Linux (x64; Ubuntu 22.04+ / Debian 12+ and derivatives)
-**Working name:** *0478 Study Lab* (placeholder)
-**Status:** Draft v1 — 19 Nov 2026
+**App name:** SyllabusStudio-0478
+**Status:** Draft v1.1 — 26 Nov 2026 (all decisions in §11 recorded)
 
 ---
 
@@ -15,7 +15,7 @@
 3. Work fully offline on modest school-lab PCs, with no accounts, no internet and no admin rights needed to run.
 4. Keep every "engine" (interpreter, logic evaluator, SQL subset, etc.) as a pure, UI-independent TypeScript package, so it can be tested on its own and reused later (e.g. in a web version or the school LMS).
 
-### 1.2 The eight modules (v1 scope)
+### 1.2 The nine modules (v1 scope)
 
 | # | Module | Syllabus coverage |
 |---|--------|-------------------|
@@ -32,7 +32,7 @@
 > Note: "8 features" in the brief corresponds to the eight priority areas. Pseudocode + Trace Table were one priority item and are split here into M1 and M2 because they are separate builds sharing one engine. That makes nine modules in total.
 
 ### 1.3 Out of scope for v1
-- Running Python / Visual Basic / Java (allowed only in the 15-mark scenario question). Possible v2 add-on.
+- Running Python / Visual Basic / Java (allowed only in the 15-mark scenario question). Decided out of v1 (§11); possible v2 add-on.
 - macOS build (Tauri supports it; just not a target here).
 - Cloud sync, learner accounts with passwords, online leaderboards.
 - Paper 1 recall topics better served by flashcards (I/O devices, storage media, cloud, USB, browser functions, robotics, IDE features).
@@ -64,7 +64,7 @@
 ## 3. Repository structure
 
 ```
-0478-study-lab/
+syllabus_studio/
 ├─ apps/
 │  └─ desktop/
 │     ├─ src/                    # React app shell, routes, module UIs
@@ -310,7 +310,11 @@ Four tools sharing one bit-register UI component:
 - **NSIS installer** with per-user install mode, so no admin rights are needed. This suits locked-down lab PCs.
 - **MSI** as well, for central rollout via Group Policy where IT manages the labs.
 - **WebView2 handling:** Windows 10/11 machines normally already have WebView2. For labs with poor or no internet, build a variant that bundles the WebView2 offline installer (larger download, works anywhere) and distribute it by USB or a network share.
-- **Code signing:** unsigned builds trigger SmartScreen warnings. Decide whether to buy a code-signing certificate (see §11).
+- **Code signing:** builds ship **unsigned** (decided, see §11). Unsigned builds trigger SmartScreen warnings, so the install guide documents the "More info → Run anyway" steps, with screenshots. Per-user NSIS install still needs no admin rights.
+
+### Distribution
+- **Primary:** installers copied to a USB drive or the school network share.
+- **Secondary:** the same installers published as a public download on **GitHub Releases** (Windows NSIS + MSI, Linux AppImage + .deb), with SHA-256 checksums listed in the release notes so unsigned files can be verified.
 
 ### Linux
 - **AppImage** (portable, no install, good for mixed distros) and **.deb** (Ubuntu/Debian labs). `.rpm` optional.
@@ -371,20 +375,22 @@ Estimates are **focused developer-weeks** for one developer. Calendar time will 
 | Interpreter scope creep or drift from Cambridge conventions | Learners pick up non-exam habits | Section 4 of the syllabus is the specification; conformance test suite; exam-style checker; review against new syllabus versions annually |
 | Trace-table convention disagreements | Correct answers marked wrong | Teacher-configurable leniency; review the authored set by hand |
 | Locked-down lab PCs (no admin, no internet) | Can't install | NSIS per-user install; AppImage on Linux; offline WebView2 variant |
-| Unsigned Windows builds blocked by SmartScreen | Friction for learners at home | Code-signing certificate, or documented "More info → Run anyway" steps for v0.x |
+| Unsigned Windows builds blocked by SmartScreen | Friction for learners at home | Documented "More info → Run anyway" steps; SHA-256 checksums on GitHub Releases; revisit a code-signing certificate if friction proves high |
 | Older lab hardware | Sluggish animations | Reference-hardware performance budget; reduced-motion mode; SVG over heavy canvas effects |
 | Syllabus updates (a new version is published) | Content out of date | Syllabus version shown in the app; content in packs, so updates don't need a rebuild |
 
 ---
 
-## 11. Decisions needed from Frost
+## 11. Decisions
 
-1. **Frontend framework:** confirm React + TypeScript (the plan assumes it), or name a preference.
-2. **Code signing:** buy a Windows code-signing certificate before v1.0, or ship unsigned with instructions?
-3. **Distribution:** school network share / USB only, or also a public download page (e.g. GitHub Releases)?
-4. **Learner data:** keep it local only, or plan a later export or sync format for the school LMS?
-5. **App name and branding** for the installer and home screen.
-6. **Python for the 15-mark scenario question:** confirm it stays out of v1.
+| # | Question | Decision |
+|---|----------|----------|
+| 1 | Frontend framework | **React + TypeScript** (as planned in §2) |
+| 2 | Code signing | **Ship unsigned**, with install instructions for SmartScreen (§7) |
+| 3 | Distribution | **USB / school share**, plus a **public download on GitHub Releases** (§7) |
+| 4 | Learner data | **Local only.** No LMS export or sync format planned; teacher CSV export (§4.3) stays |
+| 5 | App name | **SyllabusStudio-0478** (installer, window title, home screen) |
+| 6 | Python for the 15-mark scenario question | **Out of v1.** Possible v2 add-on (§1.3) |
 
 ---
 
