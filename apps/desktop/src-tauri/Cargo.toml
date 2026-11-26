@@ -1,6 +1,6 @@
 [package]
 name = "syllabus-studio-0478"
-version = "0.0.1"
+version = "0.1.0"
 description = "Interactive learning tools for Cambridge IGCSE Computer Science 0478"
 edition = "2021"
 rust-version = "1.85"

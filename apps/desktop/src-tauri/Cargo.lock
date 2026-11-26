@@ -3937,7 +3937,7 @@ dependencies = [
 
 [[package]]
 name = "syllabus-studio-0478"
-version = "0.0.1"
+version = "0.1.0"
 dependencies = [
  "log",
  "tauri",
