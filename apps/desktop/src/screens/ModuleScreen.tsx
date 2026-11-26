@@ -27,6 +27,7 @@ const TOOLS: Record<string, Partial<Record<Mode, LazyExoticComponent<ComponentTy
   },
   numbers: { explore: lazy(() => import('../modules/numbers/NumbersExplore')) },
   fde: { explore: lazy(() => import('../modules/fde/FdeExplore')) },
+  media: { explore: lazy(() => import('../modules/media/MediaExplore')) },
   sql: {
     explore: lazy(() => import('../modules/sql/SqlExplore')),
     practise: lazy(() => import('../modules/sql/SqlPractise')),

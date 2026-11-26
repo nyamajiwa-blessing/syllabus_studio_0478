@@ -1,4 +1,5 @@
 import { FDE_GENERATORS } from '@ss/cpu-engine';
+import { MEDIA_GENERATORS } from '@ss/media-engine';
 import { NUMBER_GENERATORS } from '@ss/number-engine';
 import type { Generator } from '@ss/question-engine';
 import { SQL_GENERATORS } from './sql/content';
@@ -86,9 +87,10 @@ export const MODULES: readonly ModuleInfo[] = [
     title: 'Sound & Image Lab',
     summary: 'Sample rate, resolution, colour depth, file sizes and lossy compression.',
     paper: 1,
-    syllabusRefs: ['1.2.2', '1.2.3', '1.3.1', '1.3.2', '1.3.4'],
+    syllabusRefs: ['1.2.2', '1.2.3', '1.3.1', '1.3.2', '1.3.3', '1.3.4'],
     phase: 8,
-    generators: [],
+    generators: MEDIA_GENERATORS,
+    tools: ['explore'],
   },
   {
     id: 'sql',
