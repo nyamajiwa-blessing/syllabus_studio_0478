@@ -1,0 +1,28 @@
+[package]
+name = "syllabus-studio-0478"
+version = "0.0.1"
+description = "Interactive learning tools for Cambridge IGCSE Computer Science 0478"
+edition = "2021"
+rust-version = "1.85"
+publish = false
+
+[lib]
+name = "syllabus_studio_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-log = "2"
+tauri-plugin-sql = { version = "2", features = ["sqlite"] }
+tauri-plugin-store = "2"
+log = "0.4"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true

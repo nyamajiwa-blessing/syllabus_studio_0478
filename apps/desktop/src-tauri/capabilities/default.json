@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Least-privilege permissions for the main window: settings/profiles store, progress database and logging. No shell, no HTTP.",
+  "windows": ["main"],
+  "permissions": ["core:default", "store:default", "sql:default", "sql:allow-execute", "log:default"]
+}

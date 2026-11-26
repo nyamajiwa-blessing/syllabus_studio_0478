@@ -1,0 +1,108 @@
+@import 'tailwindcss';
+
+/*
+ * Theme tokens. Components use these via Tailwind utilities (bg-surface,
+ * text-muted, border-line, ...) so every theme is just a set of variables.
+ * Projector: larger type and stronger contrast for whole-class teaching.
+ */
+:root,
+[data-theme='light'] {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --surface-2: #eef0f4;
+  --text: #16181d;
+  --muted: #555c68;
+  --line: #d5d9e0;
+  --accent: #1f5fbf;
+  --accent-text: #ffffff;
+  --good: #17703a;
+  --bad: #b3261e;
+  --paper1: #6a3fb5;
+  --paper2: #0f7b6c;
+  --focus: #1f5fbf;
+  --root-size: 16px;
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  --bg: #121418;
+  --surface: #1b1e24;
+  --surface-2: #252932;
+  --text: #e8eaee;
+  --muted: #a3aab6;
+  --line: #343a45;
+  --accent: #7fb0ff;
+  --accent-text: #0b1220;
+  --good: #6fd08f;
+  --bad: #ff8a80;
+  --paper1: #b79cf0;
+  --paper2: #5fd1bf;
+  --focus: #7fb0ff;
+  color-scheme: dark;
+}
+
+[data-theme='projector'] {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f0f0f0;
+  --text: #000000;
+  --muted: #262626;
+  --line: #000000;
+  --accent: #0033a0;
+  --accent-text: #ffffff;
+  --good: #005a1e;
+  --bad: #a00000;
+  --paper1: #4b0f9e;
+  --paper2: #00574b;
+  --focus: #d40000;
+  --root-size: 21px;
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-fg: var(--text);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-text);
+  --color-good: var(--good);
+  --color-bad: var(--bad);
+  --color-paper1: var(--paper1);
+  --color-paper2: var(--paper2);
+  --font-sans: 'Segoe UI', Ubuntu, 'Noto Sans', 'DejaVu Sans', system-ui, sans-serif;
+  /* Syllabus-style pseudocode font; Courier Prime is bundled for Linux in Phase 1. */
+  --font-code: 'Courier New', 'Courier Prime', 'Liberation Mono', monospace;
+}
+
+html {
+  font-size: var(--root-size);
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+[data-theme='projector'] body {
+  font-weight: 500;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
