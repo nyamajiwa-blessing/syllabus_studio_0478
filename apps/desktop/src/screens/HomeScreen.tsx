@@ -30,7 +30,7 @@ export function HomeScreen() {
 
 function ModuleTile({ module: m }: { module: ModuleInfo }) {
   const navigate = useApp((s) => s.navigate);
-  const available = m.generators.length > 0;
+  const available = m.explore === true || m.generators.length > 0;
 
   return (
     <button

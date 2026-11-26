@@ -20,6 +20,16 @@
   --paper1: #6a3fb5;
   --paper2: #0f7b6c;
   --focus: #1f5fbf;
+  --warn: #8a5a00;
+  --code-keyword: #1d4ed8;
+  --code-type: #7c2d92;
+  --code-string: #a3311b;
+  --code-number: #0f6e5c;
+  --code-comment: #6b7280;
+  --code-builtin: #9a5b00;
+  --code-operator: #374151;
+  --run-current: #fff3b0;
+  --run-error: #fde2e0;
   --root-size: 16px;
   color-scheme: light;
 }
@@ -38,6 +48,16 @@
   --paper1: #b79cf0;
   --paper2: #5fd1bf;
   --focus: #7fb0ff;
+  --warn: #f2c14e;
+  --code-keyword: #8ab4ff;
+  --code-type: #d7a6f0;
+  --code-string: #f0a58a;
+  --code-number: #7fd8c4;
+  --code-comment: #8b93a1;
+  --code-builtin: #f2c14e;
+  --code-operator: #c9ced6;
+  --run-current: #4a4214;
+  --run-error: #5a2420;
   color-scheme: dark;
 }
 
@@ -55,6 +75,16 @@
   --paper1: #4b0f9e;
   --paper2: #00574b;
   --focus: #d40000;
+  --warn: #6b4400;
+  --code-keyword: #0033a0;
+  --code-type: #5b0a78;
+  --code-string: #8a1c00;
+  --code-number: #004d40;
+  --code-comment: #404040;
+  --code-builtin: #6b4400;
+  --code-operator: #000000;
+  --run-current: #ffe866;
+  --run-error: #ffc8c2;
   --root-size: 21px;
   color-scheme: light;
 }
@@ -72,9 +102,67 @@
   --color-bad: var(--bad);
   --color-paper1: var(--paper1);
   --color-paper2: var(--paper2);
+  --color-warn: var(--warn);
   --font-sans: 'Segoe UI', Ubuntu, 'Noto Sans', 'DejaVu Sans', system-ui, sans-serif;
-  /* Syllabus-style pseudocode font; Courier Prime is bundled for Linux in Phase 1. */
+  /* Syllabus-style pseudocode font: Courier New on Windows, bundled Courier Prime on Linux. */
   --font-code: 'Courier New', 'Courier Prime', 'Liberation Mono', monospace;
+}
+
+/* ---- Pseudocode editor (CodeMirror) ---- */
+.pseudocode-editor .cm-editor {
+  height: 100%;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 1rem;
+}
+.pseudocode-editor .cm-scroller {
+  font-family: var(--font-code);
+  line-height: 1.5;
+}
+.pseudocode-editor .cm-gutters {
+  background: var(--surface-2);
+  color: var(--muted);
+  border-right: 1px solid var(--line);
+}
+.pseudocode-editor .cm-activeLine,
+.pseudocode-editor .cm-activeLineGutter {
+  background: color-mix(in srgb, var(--accent) 7%, transparent);
+}
+.pseudocode-editor .cm-cursor {
+  border-left-color: var(--text);
+}
+.pseudocode-editor .cm-selectionBackground,
+.pseudocode-editor .cm-focused .cm-selectionBackground {
+  background: color-mix(in srgb, var(--accent) 28%, transparent) !important;
+}
+.pseudocode-editor .cm-run-current {
+  background: var(--run-current) !important;
+  box-shadow: inset 4px 0 0 var(--accent);
+}
+.pseudocode-editor .cm-run-error {
+  background: var(--run-error) !important;
+  box-shadow: inset 4px 0 0 var(--bad);
+}
+.pseudocode-editor .cm-breakpoint-gutter {
+  width: 1.1rem;
+  cursor: pointer;
+}
+.pseudocode-editor .cm-breakpoint-gutter .cm-gutterElement {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pseudocode-editor .cm-breakpoint-dot {
+  display: inline-block;
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 50%;
+  background: var(--bad);
+}
+.pseudocode-editor .cm-tooltip {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--line);
 }
 
 html {

@@ -10,6 +10,7 @@ The full plan is in [docs/implementation-plan.md](docs/implementation-plan.md).
 apps/desktop/            React + TypeScript UI (Vite, Tailwind, Zustand)
 apps/desktop/src-tauri/  Thin Rust shell: window, store, SQLite, logging
 packages/question-engine Seeded generators, marking, content-pack schema
+packages/pseudocode-engine 0478 pseudocode: lexer, parser, checker, stepping evaluator, examples
 docs/                    Plan, content-pack schema
 .github/workflows/       CI (checks + installer builds) and tagged releases
 ```

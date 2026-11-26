@@ -1,0 +1,18 @@
+{
+  "name": "@ss/pseudocode-engine",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "description": "Cambridge IGCSE 0478 pseudocode: lexer, parser, exam-style checker and stepping evaluator",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "typescript": "~6.0.3",
+    "vitest": "^5.0.0"
+  }
+}

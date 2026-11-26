@@ -14,6 +14,8 @@ export interface ModuleInfo {
   /** Practise-mode generators available so far. */
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   generators: Generator<any, string>[];
+  /** Has an Explore-mode tool (registered in screens/ModuleScreen.tsx). */
+  explore?: boolean;
 }
 
 /** The nine modules, in plan order (docs/implementation-plan.md §1.2). */
@@ -27,6 +29,7 @@ export const MODULES: readonly ModuleInfo[] = [
     syllabusRefs: ['7.2(c)', '7.3', '7.4', '7.9', '8.1', '8.2', '8.3'],
     phase: 1,
     generators: [],
+    explore: true,
   },
   {
     id: 'trace',
