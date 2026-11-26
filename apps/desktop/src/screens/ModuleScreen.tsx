@@ -26,6 +26,7 @@ const TOOLS: Record<string, Partial<Record<Mode, LazyExoticComponent<ComponentTy
     challenge: lazy(() => import('../modules/logic/LogicChallenge')),
   },
   numbers: { explore: lazy(() => import('../modules/numbers/NumbersExplore')) },
+  fde: { explore: lazy(() => import('../modules/fde/FdeExplore')) },
   sql: {
     explore: lazy(() => import('../modules/sql/SqlExplore')),
     practise: lazy(() => import('../modules/sql/SqlPractise')),

@@ -1,3 +1,4 @@
+import { FDE_GENERATORS } from '@ss/cpu-engine';
 import { NUMBER_GENERATORS } from '@ss/number-engine';
 import type { Generator } from '@ss/question-engine';
 import { SQL_GENERATORS } from './sql/content';
@@ -76,7 +77,8 @@ export const MODULES: readonly ModuleInfo[] = [
     paper: 1,
     syllabusRefs: ['3.1.1', '3.1.2', '3.1.3', '3.1.4'],
     phase: 7,
-    generators: [],
+    generators: FDE_GENERATORS,
+    tools: ['explore'],
   },
   {
     id: 'media',

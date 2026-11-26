@@ -13,6 +13,7 @@ packages/question-engine Seeded generators, marking, content-pack schema
 packages/pseudocode-engine 0478 pseudocode: lexer, parser, checker, stepping evaluator, examples
 packages/trace-engine    Trace-table generation, lenient marking, spot-the-bug fix checking
 packages/logic-engine    Logic expressions, circuits, truth tables, auto-layout, structural marking
+packages/cpu-engine      Teaching CPU: instruction set, assembler, micro-step FDE cycle, live quiz, performance model
 packages/number-engine   Number conversions with working, binary addition, shifts, two's complement, generators
 packages/sql-engine      The 0478 SQL subset: parser, executor, clause-by-clause marking, generators
 packages/validation-engine Validation checks, pseudocode export, test data, check digits, generators

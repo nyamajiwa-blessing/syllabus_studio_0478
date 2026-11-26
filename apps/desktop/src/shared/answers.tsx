@@ -36,11 +36,30 @@ export function AnswerInputs({
   idPrefix?: string;
 }) {
   const parts = partsOf(question);
+  // Many choice parts sharing long options (e.g. putting steps in order): dropdowns, not a wall of radio buttons.
+  const asSelect = parts.filter((p) => p.kind === 'choice').length > 2;
   return (
     <div className="flex flex-col gap-3">
       {parts.map((p) => {
         const id = parts.length === 1 && !question.parts ? idPrefix : `${idPrefix}-${p.id}`;
         const set = (v: string) => onChange({ ...values, [p.id]: v });
+        if (p.kind === 'choice' && asSelect) {
+          return (
+            <div key={p.id} className="flex flex-wrap items-center gap-2">
+              <label htmlFor={id} className="w-16 text-sm font-medium">
+                {p.label}
+              </label>
+              <select id={id} value={values[p.id] ?? ''} onChange={(e) => set(e.target.value)} disabled={disabled} className="min-w-0 max-w-full flex-1 rounded-md border border-line bg-bg px-2 py-1.5">
+                <option value="">Choose…</option>
+                {(p.options ?? []).map((o) => (
+                  <option key={o} value={o}>
+                    {o}
+                  </option>
+                ))}
+              </select>
+            </div>
+          );
+        }
         if (p.kind === 'choice') {
           return (
             <fieldset key={p.id} className="flex flex-wrap items-center gap-3" disabled={disabled}>
