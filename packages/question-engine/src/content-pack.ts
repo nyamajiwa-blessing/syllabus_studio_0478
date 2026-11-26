@@ -33,16 +33,41 @@ export const authoredQuestionSchema = z.object({
   workedSolution: z.array(z.string()).default([]),
 });
 
+/** Pseudocode, as one string or (easier to write in JSON) a list of lines. */
+const pseudocode = z
+  .union([z.string().min(1), z.array(z.string()).min(1)])
+  .transform((s) => (Array.isArray(s) ? s.join('\n') : s));
+
 /** A pseudocode program for the Trace Table Trainer (M2). */
 export const traceProgramSchema = z.object({
   ...base,
   kind: z.literal('trace-program'),
   title: z.string().min(1),
-  source: z.string().min(1),
+  /** What the program does, shown to the learner. */
+  description: z.string().optional(),
+  source: pseudocode,
   /** One list of INPUT values per run. */
-  inputSets: z.array(z.array(z.string())).default([[]]),
+  inputSets: z.array(z.array(z.string())).min(1).default([[]]),
   /** Column order for the trace table; generated from the program when omitted. */
   columns: z.array(z.string()).optional(),
+});
+
+/** A program with one planted error, for "spot the bug" (M2, syllabus 7.8). */
+export const bugProgramSchema = z.object({
+  ...base,
+  kind: z.literal('bug-program'),
+  title: z.string().min(1),
+  /** What the program is meant to do. */
+  description: z.string().min(1),
+  source: pseudocode,
+  /** 1-based line number of the planted error. */
+  bugLine: z.number().int().positive(),
+  /** A corrected version of that line (any fix that passes the tests is accepted). */
+  fix: z.string().min(1),
+  hint: z.string().optional(),
+  tests: z
+    .array(z.object({ inputs: z.array(z.string()).default([]), expectedOutput: z.array(z.string()) }))
+    .min(1),
 });
 
 /** Field data types from syllabus 9.2. */
@@ -104,6 +129,7 @@ export const checkDigitAlgorithmSchema = z.object({
 export const contentItemSchema = z.discriminatedUnion('kind', [
   authoredQuestionSchema,
   traceProgramSchema,
+  bugProgramSchema,
   sqlDatasetSchema,
   logicProblemSchema,
   checkDigitAlgorithmSchema,
@@ -133,12 +159,14 @@ export const contentPackSchema = z
 
 export type ContentPack = z.infer<typeof contentPackSchema>;
 export type ContentItem = z.infer<typeof contentItemSchema>;
+export type TraceProgram = z.infer<typeof traceProgramSchema>;
+export type BugProgram = z.infer<typeof bugProgramSchema>;
 
 export type ParseResult =
   | { ok: true; pack: ContentPack }
   | { ok: false; errors: string[] };
 
-/** Validate untrusted JSON (e.g. a file a teacher picked). Never throws. */
+/** Validate untrusted JSON text (e.g. a file a teacher picked). Never throws. */
 export function parseContentPack(json: string): ParseResult {
   let data: unknown;
   try {
@@ -146,7 +174,11 @@ export function parseContentPack(json: string): ParseResult {
   } catch (e) {
     return { ok: false, errors: [`Not valid JSON: ${(e as Error).message}`] };
   }
+  return validateContentPack(data);
+}
 
+/** Validate already-parsed data, such as a bundled pack imported as JSON. Never throws. */
+export function validateContentPack(data: unknown): ParseResult {
   const version = (data as { schemaVersion?: unknown } | null)?.schemaVersion;
   if (typeof version === 'number' && version > CONTENT_PACK_SCHEMA_VERSION) {
     return {

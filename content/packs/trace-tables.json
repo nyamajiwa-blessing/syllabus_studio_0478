@@ -1,0 +1,611 @@
+{
+  "schemaVersion": 1,
+  "id": "syllabus-studio.trace-tables",
+  "title": "Trace tables and finding errors",
+  "version": "1.0.0",
+  "author": "SyllabusStudio-0478",
+  "description": "Programs for completing trace tables (7.7) and finding and fixing errors (7.8).",
+  "syllabus": "0478 2026-2028 v6",
+  "items": [
+    {
+      "kind": "trace-program",
+      "id": "totalling",
+      "syllabusRefs": ["7.7"],
+      "title": "Totalling four numbers",
+      "description": "Adds up four numbers that are input, then outputs the total.",
+      "source": [
+        "DECLARE Total : INTEGER",
+        "DECLARE Count : INTEGER",
+        "DECLARE Number : INTEGER",
+        "Total ← 0",
+        "FOR Count ← 1 TO 4",
+        "    INPUT Number",
+        "    Total ← Total + Number",
+        "NEXT Count",
+        "OUTPUT Total"
+      ],
+      "inputSets": [["5", "12", "3", "8"], ["10", "-4", "7", "2"]],
+      "columns": ["Count", "Number", "Total", "OUTPUT"]
+    },
+    {
+      "kind": "trace-program",
+      "id": "counting-passes",
+      "syllabusRefs": ["7.7"],
+      "title": "Counting passes",
+      "description": "Counts how many of five marks are 50 or more.",
+      "source": [
+        "DECLARE Mark : INTEGER",
+        "DECLARE Passes : INTEGER",
+        "DECLARE Index : INTEGER",
+        "Passes ← 0",
+        "FOR Index ← 1 TO 5",
+        "    INPUT Mark",
+        "    IF Mark >= 50",
+        "      THEN",
+        "        Passes ← Passes + 1",
+        "    ENDIF",
+        "NEXT Index",
+        "OUTPUT Passes, \" passed\""
+      ],
+      "inputSets": [["62", "45", "50", "38", "91"], ["49", "50", "51", "12", "100"]],
+      "columns": ["Index", "Mark", "Passes", "OUTPUT"]
+    },
+    {
+      "kind": "trace-program",
+      "id": "highest-rogue-value",
+      "syllabusRefs": ["7.7"],
+      "title": "Highest value with a rogue value",
+      "description": "Finds the highest number input. Input stops when -1 is entered.",
+      "source": [
+        "DECLARE Number : INTEGER",
+        "DECLARE Highest : INTEGER",
+        "Highest ← -1",
+        "INPUT Number",
+        "WHILE Number <> -1 DO",
+        "    IF Number > Highest",
+        "      THEN",
+        "        Highest ← Number",
+        "    ENDIF",
+        "    INPUT Number",
+        "ENDWHILE",
+        "OUTPUT \"Highest: \", Highest"
+      ],
+      "inputSets": [["14", "27", "9", "30", "-1"], ["8", "3", "8", "-1"]],
+      "columns": ["Number", "Highest", "OUTPUT"]
+    },
+    {
+      "kind": "trace-program",
+      "id": "digit-sum",
+      "syllabusRefs": ["7.7"],
+      "title": "Sum of digits with MOD and DIV",
+      "description": "Adds up the digits of a whole number.",
+      "source": [
+        "DECLARE Number : INTEGER",
+        "DECLARE Digit : INTEGER",
+        "DECLARE Sum : INTEGER",
+        "INPUT Number",
+        "Sum ← 0",
+        "WHILE Number > 0 DO",
+        "    Digit ← Number MOD 10",
+        "    Sum ← Sum + Digit",
+        "    Number ← Number DIV 10",
+        "ENDWHILE",
+        "OUTPUT Sum"
+      ],
+      "inputSets": [["352"], ["4096"]],
+      "columns": ["Number", "Digit", "Sum", "OUTPUT"]
+    },
+    {
+      "kind": "trace-program",
+      "id": "doubling",
+      "syllabusRefs": ["7.7"],
+      "title": "Doubling until over 100",
+      "description": "Doubles a number until it is more than 100, counting the doublings.",
+      "source": [
+        "DECLARE Value : INTEGER",
+        "DECLARE Steps : INTEGER",
+        "INPUT Value",
+        "Steps ← 0",
+        "REPEAT",
+        "    Value ← Value * 2",
+        "    Steps ← Steps + 1",
+        "UNTIL Value > 100",
+        "OUTPUT Steps, \" doublings\""
+      ],
+      "inputSets": [["7"], ["30"], ["101"]],
+      "columns": ["Value", "Steps", "OUTPUT"]
+    },
+    {
+      "kind": "trace-program",
+      "id": "even-total",
+      "syllabusRefs": ["7.7"],
+      "title": "FOR loop with STEP",
+      "description": "Adds up the even numbers from 2 to 10.",
+      "source": [
+        "DECLARE Counter : INTEGER",
+        "DECLARE Total : INTEGER",
+        "Total ← 0",
+        "FOR Counter ← 2 TO 10 STEP 2",
+        "    Total ← Total + Counter",
+        "NEXT Counter",
+        "OUTPUT Total"
+      ],
+      "inputSets": [[]],
+      "columns": ["Counter", "Total", "OUTPUT"]
+    },
+    {
+      "kind": "trace-program",
+      "id": "countdown",
+      "syllabusRefs": ["7.7"],
+      "title": "Counting down with a negative STEP",
+      "description": "Counts down from 10 in steps of 3.",
+      "source": [
+        "DECLARE Count : INTEGER",
+        "FOR Count ← 10 TO 1 STEP -3",
+        "    OUTPUT Count",
+        "NEXT Count",
+        "OUTPUT \"Lift off\""
+      ],
+      "inputSets": [[]],
+      "columns": ["Count", "OUTPUT"]
+    },
+    {
+      "kind": "trace-program",
+      "id": "nested-loops",
+      "syllabusRefs": ["7.7"],
+      "title": "Nested FOR loops",
+      "description": "Outputs the products of each row and column number.",
+      "source": [
+        "DECLARE Row : INTEGER",
+        "DECLARE Column : INTEGER",
+        "DECLARE Product : INTEGER",
+        "FOR Row ← 1 TO 2",
+        "    FOR Column ← 1 TO 3",
+        "        Product ← Row * Column",
+        "        OUTPUT Product",
+        "    NEXT Column",
+        "NEXT Row"
+      ],
+      "inputSets": [[]],
+      "columns": ["Row", "Column", "Product", "OUTPUT"]
+    },
+    {
+      "kind": "trace-program",
+      "id": "count-letter",
+      "syllabusRefs": ["7.7"],
+      "title": "Counting a letter in a word",
+      "description": "Counts how many times the letter A appears in a word.",
+      "source": [
+        "DECLARE Word : STRING",
+        "DECLARE Position : INTEGER",
+        "DECLARE Count : INTEGER",
+        "DECLARE Letter : STRING",
+        "INPUT Word",
+        "Count ← 0",
+        "FOR Position ← 1 TO LENGTH(Word)",
+        "    Letter ← SUBSTRING(Word, Position, 1)",
+        "    IF Letter = \"A\"",
+        "      THEN",
+        "        Count ← Count + 1",
+        "    ENDIF",
+        "NEXT Position",
+        "OUTPUT Count"
+      ],
+      "inputSets": [["BANANA"], ["ALPACA"]],
+      "columns": ["Word", "Position", "Letter", "Count", "OUTPUT"]
+    },
+    {
+      "kind": "trace-program",
+      "id": "linear-search",
+      "syllabusRefs": ["7.7"],
+      "title": "Linear search",
+      "description": "Searches a list of five colours for the one that is input.",
+      "source": [
+        "DECLARE Colours : ARRAY[1:5] OF STRING",
+        "DECLARE Target : STRING",
+        "DECLARE Index : INTEGER",
+        "DECLARE Found : BOOLEAN",
+        "Colours[1] ← \"Red\"",
+        "Colours[2] ← \"Blue\"",
+        "Colours[3] ← \"Green\"",
+        "Colours[4] ← \"Pink\"",
+        "Colours[5] ← \"Grey\"",
+        "INPUT Target",
+        "Found ← FALSE",
+        "Index ← 0",
+        "REPEAT",
+        "    Index ← Index + 1",
+        "    IF Colours[Index] = Target",
+        "      THEN",
+        "        Found ← TRUE",
+        "    ENDIF",
+        "UNTIL Found OR Index = 5",
+        "IF Found",
+        "  THEN",
+        "    OUTPUT \"Found at \", Index",
+        "  ELSE",
+        "    OUTPUT \"Not found\"",
+        "ENDIF"
+      ],
+      "inputSets": [["Green"], ["Black"]],
+      "columns": ["Target", "Found", "Index", "OUTPUT"]
+    },
+    {
+      "kind": "trace-program",
+      "id": "bubble-sort-pass",
+      "syllabusRefs": ["7.7"],
+      "title": "One pass of a bubble sort",
+      "description": "Makes one pass through a four-element array, swapping neighbours that are in the wrong order.",
+      "source": [
+        "DECLARE Num : ARRAY[1:4] OF INTEGER",
+        "DECLARE Index : INTEGER",
+        "DECLARE Temp : INTEGER",
+        "Num[1] ← 9",
+        "Num[2] ← 4",
+        "Num[3] ← 7",
+        "Num[4] ← 1",
+        "FOR Index ← 1 TO 3",
+        "    IF Num[Index] > Num[Index + 1]",
+        "      THEN",
+        "        Temp ← Num[Index]",
+        "        Num[Index] ← Num[Index + 1]",
+        "        Num[Index + 1] ← Temp",
+        "    ENDIF",
+        "NEXT Index"
+      ],
+      "inputSets": [[]],
+      "columns": ["Index", "Temp", "Num[1]", "Num[2]", "Num[3]", "Num[4]"]
+    },
+    {
+      "kind": "trace-program",
+      "id": "validation-attempts",
+      "syllabusRefs": ["7.7", "7.5(a)"],
+      "title": "Range check with attempts",
+      "description": "Keeps asking for a score from 0 to 10, counting the attempts.",
+      "source": [
+        "DECLARE Score : INTEGER",
+        "DECLARE Attempts : INTEGER",
+        "Attempts ← 0",
+        "REPEAT",
+        "    INPUT Score",
+        "    Attempts ← Attempts + 1",
+        "    IF Score < 0 OR Score > 10",
+        "      THEN",
+        "        OUTPUT \"Invalid\"",
+        "    ENDIF",
+        "UNTIL Score >= 0 AND Score <= 10",
+        "OUTPUT \"Accepted after \", Attempts, \" attempts\""
+      ],
+      "inputSets": [["12", "-1", "7"], ["10"]],
+      "columns": ["Score", "Attempts", "OUTPUT"]
+    },
+    {
+      "kind": "trace-program",
+      "id": "case-grades",
+      "syllabusRefs": ["7.7"],
+      "title": "Grades with CASE OF",
+      "description": "Gives a grade for each of three marks.",
+      "source": [
+        "DECLARE Mark : INTEGER",
+        "DECLARE Band : INTEGER",
+        "DECLARE Grade : CHAR",
+        "DECLARE Index : INTEGER",
+        "FOR Index ← 1 TO 3",
+        "    INPUT Mark",
+        "    Band ← Mark DIV 10",
+        "    CASE OF Band",
+        "        10 : Grade ← 'A'",
+        "        9 : Grade ← 'A'",
+        "        8 : Grade ← 'B'",
+        "        7 : Grade ← 'C'",
+        "        OTHERWISE : Grade ← 'U'",
+        "    ENDCASE",
+        "    OUTPUT Mark, \" \", Grade",
+        "NEXT Index"
+      ],
+      "inputSets": [["84", "67", "92"], ["70", "100", "79"]],
+      "columns": ["Index", "Mark", "Band", "Grade", "OUTPUT"]
+    },
+    {
+      "kind": "trace-program",
+      "id": "factorial",
+      "syllabusRefs": ["7.7"],
+      "title": "Factorial",
+      "description": "Multiplies the whole numbers from 1 up to N.",
+      "source": [
+        "DECLARE N : INTEGER",
+        "DECLARE Result : INTEGER",
+        "DECLARE Counter : INTEGER",
+        "INPUT N",
+        "Result ← 1",
+        "FOR Counter ← 1 TO N",
+        "    Result ← Result * Counter",
+        "NEXT Counter",
+        "OUTPUT N, \"! = \", Result"
+      ],
+      "inputSets": [["5"], ["4"]],
+      "columns": ["N", "Counter", "Result", "OUTPUT"]
+    },
+    {
+      "kind": "trace-program",
+      "id": "fibonacci",
+      "syllabusRefs": ["7.7"],
+      "title": "Fibonacci sequence",
+      "description": "Outputs the first seven numbers of the Fibonacci sequence.",
+      "source": [
+        "DECLARE First : INTEGER",
+        "DECLARE Second : INTEGER",
+        "DECLARE Third : INTEGER",
+        "DECLARE Count : INTEGER",
+        "First ← 0",
+        "Second ← 1",
+        "OUTPUT First",
+        "OUTPUT Second",
+        "FOR Count ← 3 TO 7",
+        "    Third ← First + Second",
+        "    OUTPUT Third",
+        "    First ← Second",
+        "    Second ← Third",
+        "NEXT Count"
+      ],
+      "inputSets": [[]],
+      "columns": ["Count", "Third", "OUTPUT", "First", "Second"]
+    },
+    {
+      "kind": "trace-program",
+      "id": "denary-to-binary",
+      "syllabusRefs": ["7.7"],
+      "title": "Denary to binary",
+      "description": "Outputs the binary digits of a number, starting with the least significant bit.",
+      "source": [
+        "DECLARE Denary : INTEGER",
+        "DECLARE Remainder : INTEGER",
+        "INPUT Denary",
+        "REPEAT",
+        "    Remainder ← Denary MOD 2",
+        "    OUTPUT Remainder",
+        "    Denary ← Denary DIV 2",
+        "UNTIL Denary = 0"
+      ],
+      "inputSets": [["13"], ["6"]],
+      "columns": ["Denary", "Remainder", "OUTPUT"]
+    },
+
+    {
+      "kind": "bug-program",
+      "id": "bug-average",
+      "syllabusRefs": ["7.8"],
+      "title": "Average of three numbers",
+      "description": "The program should input three numbers and output their average.",
+      "source": [
+        "DECLARE Total : INTEGER",
+        "DECLARE Number : INTEGER",
+        "DECLARE Count : INTEGER",
+        "Total ← 0",
+        "FOR Count ← 1 TO 3",
+        "    INPUT Number",
+        "    Total ← Total + Count",
+        "NEXT Count",
+        "OUTPUT \"Average: \", Total / 3"
+      ],
+      "bugLine": 7,
+      "fix": "    Total ← Total + Number",
+      "hint": "Check what is being added to Total each time round the loop.",
+      "tests": [
+        { "inputs": ["3", "6", "9"], "expectedOutput": ["Average: 6"] },
+        { "inputs": ["10", "20", "30"], "expectedOutput": ["Average: 20"] }
+      ]
+    },
+    {
+      "kind": "bug-program",
+      "id": "bug-pass-mark",
+      "syllabusRefs": ["7.8"],
+      "title": "Counting passes",
+      "description": "The program should count how many of four marks are passes. A pass is a mark of 50 or more.",
+      "source": [
+        "DECLARE Mark : INTEGER",
+        "DECLARE Passes : INTEGER",
+        "DECLARE Index : INTEGER",
+        "Passes ← 0",
+        "FOR Index ← 1 TO 4",
+        "    INPUT Mark",
+        "    IF Mark > 50",
+        "      THEN",
+        "        Passes ← Passes + 1",
+        "    ENDIF",
+        "NEXT Index",
+        "OUTPUT Passes"
+      ],
+      "bugLine": 7,
+      "fix": "    IF Mark >= 50",
+      "hint": "What happens to a mark of exactly 50?",
+      "tests": [
+        { "inputs": ["50", "49", "80", "50"], "expectedOutput": ["3"] },
+        { "inputs": ["10", "20", "30", "40"], "expectedOutput": ["0"] }
+      ]
+    },
+    {
+      "kind": "bug-program",
+      "id": "bug-loop-count",
+      "syllabusRefs": ["7.8"],
+      "title": "Total of five prices",
+      "description": "The program should input five prices and output their total.",
+      "source": [
+        "DECLARE Total : INTEGER",
+        "DECLARE Count : INTEGER",
+        "DECLARE Price : INTEGER",
+        "Total ← 0",
+        "FOR Count ← 1 TO 4",
+        "    INPUT Price",
+        "    Total ← Total + Price",
+        "NEXT Count",
+        "OUTPUT Total"
+      ],
+      "bugLine": 5,
+      "fix": "FOR Count ← 1 TO 5",
+      "hint": "How many times does the loop run?",
+      "tests": [
+        { "inputs": ["1", "2", "3", "4", "5"], "expectedOutput": ["15"] },
+        { "inputs": ["10", "10", "10", "10", "10"], "expectedOutput": ["50"] }
+      ]
+    },
+    {
+      "kind": "bug-program",
+      "id": "bug-largest",
+      "syllabusRefs": ["7.8"],
+      "title": "Largest of five numbers",
+      "description": "The program should input five numbers and output the largest.",
+      "source": [
+        "DECLARE Number : INTEGER",
+        "DECLARE Largest : INTEGER",
+        "DECLARE Count : INTEGER",
+        "INPUT Largest",
+        "FOR Count ← 2 TO 5",
+        "    INPUT Number",
+        "    IF Number < Largest",
+        "      THEN",
+        "        Largest ← Number",
+        "    ENDIF",
+        "NEXT Count",
+        "OUTPUT \"Largest: \", Largest"
+      ],
+      "bugLine": 7,
+      "fix": "    IF Number > Largest",
+      "hint": "Look at the comparison that decides when Largest changes.",
+      "tests": [
+        { "inputs": ["4", "9", "2", "7", "5"], "expectedOutput": ["Largest: 9"] },
+        { "inputs": ["-3", "-8", "-1", "-6", "-2"], "expectedOutput": ["Largest: -1"] }
+      ]
+    },
+    {
+      "kind": "bug-program",
+      "id": "bug-search-last",
+      "syllabusRefs": ["7.8"],
+      "title": "Searching a list",
+      "description": "The program should search a list of five items for the one that is input, and say whether it was found.",
+      "source": [
+        "DECLARE Items : ARRAY[1:5] OF STRING",
+        "DECLARE Target : STRING",
+        "DECLARE Index : INTEGER",
+        "DECLARE Found : BOOLEAN",
+        "Items[1] ← \"Pen\"",
+        "Items[2] ← \"Ruler\"",
+        "Items[3] ← \"Glue\"",
+        "Items[4] ← \"Tape\"",
+        "Items[5] ← \"Clip\"",
+        "INPUT Target",
+        "Found ← FALSE",
+        "Index ← 1",
+        "WHILE Found = FALSE AND Index < 5 DO",
+        "    IF Items[Index] = Target",
+        "      THEN",
+        "        Found ← TRUE",
+        "      ELSE",
+        "        Index ← Index + 1",
+        "    ENDIF",
+        "ENDWHILE",
+        "IF Found",
+        "  THEN",
+        "    OUTPUT \"Found\"",
+        "  ELSE",
+        "    OUTPUT \"Not found\"",
+        "ENDIF"
+      ],
+      "bugLine": 13,
+      "fix": "WHILE Found = FALSE AND Index <= 5 DO",
+      "hint": "Try searching for the last item in the list.",
+      "tests": [
+        { "inputs": ["Glue"], "expectedOutput": ["Found"] },
+        { "inputs": ["Clip"], "expectedOutput": ["Found"] },
+        { "inputs": ["Sand"], "expectedOutput": ["Not found"] }
+      ]
+    },
+    {
+      "kind": "bug-program",
+      "id": "bug-validation",
+      "syllabusRefs": ["7.8", "7.5(a)"],
+      "title": "Validating an age",
+      "description": "The program should keep asking for an age until one from 11 to 16 is entered.",
+      "source": [
+        "DECLARE Age : INTEGER",
+        "REPEAT",
+        "    OUTPUT \"Age (11-16):\"",
+        "    INPUT Age",
+        "UNTIL Age >= 11 OR Age <= 16",
+        "OUTPUT \"Accepted \", Age"
+      ],
+      "bugLine": 5,
+      "fix": "UNTIL Age >= 11 AND Age <= 16",
+      "hint": "Is there any age that would fail this condition?",
+      "tests": [
+        { "inputs": ["20", "9", "14"], "expectedOutput": ["Age (11-16):", "Age (11-16):", "Age (11-16):", "Accepted 14"] },
+        { "inputs": ["12"], "expectedOutput": ["Age (11-16):", "Accepted 12"] }
+      ]
+    },
+    {
+      "kind": "bug-program",
+      "id": "bug-countdown",
+      "syllabusRefs": ["7.8"],
+      "title": "Countdown",
+      "description": "The program should count down from the number input to 1, then output Done.",
+      "source": [
+        "DECLARE Count : INTEGER",
+        "INPUT Count",
+        "WHILE Count > 0 DO",
+        "    OUTPUT Count",
+        "    Count ← Count + 1",
+        "ENDWHILE",
+        "OUTPUT \"Done\""
+      ],
+      "bugLine": 5,
+      "fix": "    Count ← Count - 1",
+      "hint": "Will the loop condition ever become FALSE?",
+      "tests": [
+        { "inputs": ["3"], "expectedOutput": ["3", "2", "1", "Done"] },
+        { "inputs": ["1"], "expectedOutput": ["1", "Done"] }
+      ]
+    },
+    {
+      "kind": "bug-program",
+      "id": "bug-product",
+      "syllabusRefs": ["7.8"],
+      "title": "Multiplying 1 to 4",
+      "description": "The program should calculate 1 × 2 × 3 × 4 and output the result.",
+      "source": [
+        "DECLARE Product : INTEGER",
+        "DECLARE Count : INTEGER",
+        "Product ← 0",
+        "FOR Count ← 1 TO 4",
+        "    Product ← Product * Count",
+        "NEXT Count",
+        "OUTPUT Product"
+      ],
+      "bugLine": 3,
+      "fix": "Product ← 1",
+      "hint": "What do you get when you multiply anything by the starting value?",
+      "tests": [{ "inputs": [], "expectedOutput": ["24"] }]
+    },
+    {
+      "kind": "bug-program",
+      "id": "bug-letters",
+      "syllabusRefs": ["7.8"],
+      "title": "Letters of a word",
+      "description": "The program should output each letter of a word on its own line.",
+      "source": [
+        "DECLARE Word : STRING",
+        "DECLARE Index : INTEGER",
+        "INPUT Word",
+        "FOR Index ← 0 TO LENGTH(Word) - 1",
+        "    OUTPUT SUBSTRING(Word, Index, 1)",
+        "NEXT Index"
+      ],
+      "bugLine": 4,
+      "fix": "FOR Index ← 1 TO LENGTH(Word)",
+      "hint": "What is the position of the first character in a string?",
+      "tests": [
+        { "inputs": ["CAT"], "expectedOutput": ["C", "A", "T"] },
+        { "inputs": ["HI"], "expectedOutput": ["H", "I"] }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "name": "@ss/trace-engine",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "description": "Trace tables for 0478 pseudocode: generation, lenient marking and checking bug fixes",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@ss/pseudocode-engine": "workspace:*"
+  },
+  "devDependencies": {
+    "@ss/content": "workspace:*",
+    "@ss/question-engine": "workspace:*",
+    "typescript": "~6.0.3",
+    "vitest": "^5.0.0"
+  }
+}

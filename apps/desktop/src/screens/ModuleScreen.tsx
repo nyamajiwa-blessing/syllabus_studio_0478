@@ -11,17 +11,23 @@ const MODES: { value: Mode; label: string; description: string }[] = [
   { value: 'challenge', label: 'Challenge', description: 'Timed set, marked at the end, no hints.' },
 ];
 
-/** Explore-mode tools, loaded on demand so each module's code stays out of the start-up bundle. */
-const EXPLORE: Record<string, LazyExoticComponent<ComponentType>> = {
-  pseudocode: lazy(() => import('../modules/pseudocode/PseudocodeIde')),
+/** Each module's tools by mode, loaded on demand so their code stays out of the start-up bundle. */
+const TOOLS: Record<string, Partial<Record<Mode, LazyExoticComponent<ComponentType>>>> = {
+  pseudocode: { explore: lazy(() => import('../modules/pseudocode/PseudocodeIde')) },
+  trace: {
+    explore: lazy(() => import('../modules/trace/TraceExplore')),
+    practise: lazy(() => import('../modules/trace/TracePractise')),
+    challenge: lazy(() => import('../modules/trace/TraceChallenge')),
+  },
 };
 
 export function ModuleScreen({ moduleId }: { moduleId: string }) {
   const navigate = useApp((s) => s.navigate);
   const module = findModule(moduleId);
-  const Explore = EXPLORE[moduleId];
+  const tools = TOOLS[moduleId] ?? {};
   const generator = module?.generators[0];
-  const [mode, setMode] = useState<Mode>(Explore ? 'explore' : 'practise');
+  const [mode, setMode] = useState<Mode>(tools.practise || generator || !tools.explore ? 'practise' : 'explore');
+  const Tool = tools[mode];
 
   if (!module) return <p>Unknown module.</p>;
 
@@ -54,9 +60,9 @@ export function ModuleScreen({ moduleId }: { moduleId: string }) {
       </div>
 
       <div role="tabpanel">
-        {mode === 'explore' && Explore ? (
+        {Tool ? (
           <Suspense fallback={<p className="text-muted">Loading…</p>}>
-            <Explore />
+            <Tool />
           </Suspense>
         ) : mode === 'practise' && generator ? (
           <QuestionPlayer moduleId={module.id} generator={generator} />

@@ -21,7 +21,10 @@ Every item has `kind`, `id` and `syllabusRefs` (one or more references such as `
 | `kind` | Used by | Fields |
 |--------|---------|--------|
 | `question` | Any module | `prompt`, `acceptedAnswers[]`, `caseSensitive` (default `false`), `marks` (default 1), `hints[]`, `workedSolution[]` |
-| `trace-program` | M2 Trace Table Trainer | `title`, `source` (0478 pseudocode), `inputSets` (one list of INPUT values per run), optional `columns` |
+| `trace-program` | M2 Trace Table Trainer | `title`, optional `description`, `source` (0478 pseudocode), `inputSets` (one list of INPUT values per run), optional `columns` (trace-table column order, e.g. `["Count", "Total", "Num[1]", "OUTPUT"]`) |
+| `bug-program` | M2 Spot the bug | `title`, `description` (what the program should do), `source` with one planted error, `bugLine` (1-based), `fix` (model corrected line), optional `hint`, `tests[]` of `{ inputs[], expectedOutput[] }`. Any fix that passes all the tests is accepted. |
+
+`source` can be one string or a list of lines (easier to write in JSON). The bundled packs are in [`content/packs`](../content/packs); their tests check that every program runs and every planted bug fails its tests until the model fix is applied.
 | `sql-dataset` | M7 SQL Sandbox | `tableName`, `fields[]` of `{ name, type }` with types `text`, `character`, `boolean`, `integer`, `real`, `date/time`; optional `primaryKey`; `rows` (each row has one value per field) |
 | `logic-problem` | M3 Logic Circuit Builder | `statement`, `inputs` (1–3 of `A`, `B`, `C`), `output` (default `X`), `expression`, e.g. `X = (A AND B) OR NOT C` |
 | `check-digit-algorithm` | M8 Validation Lab | `name`, `weights` (repeat left to right), `modulus`, `method` (`remainder` or `complement`), optional `tenSymbol` (e.g. `X`), `dataLength` |

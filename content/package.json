@@ -1,0 +1,9 @@
+{
+  "name": "@ss/content",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bundled content packs for SyllabusStudio-0478 (see docs/content-pack-schema.md)",
+  "exports": {
+    "./trace-tables.json": "./packs/trace-tables.json"
+  }
+}

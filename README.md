@@ -11,6 +11,8 @@ apps/desktop/            React + TypeScript UI (Vite, Tailwind, Zustand)
 apps/desktop/src-tauri/  Thin Rust shell: window, store, SQLite, logging
 packages/question-engine Seeded generators, marking, content-pack schema
 packages/pseudocode-engine 0478 pseudocode: lexer, parser, checker, stepping evaluator, examples
+packages/trace-engine    Trace-table generation, lenient marking, spot-the-bug fix checking
+content/                 Bundled content packs (JSON), e.g. trace programs and planted-bug programs
 docs/                    Plan, content-pack schema
 .github/workflows/       CI (checks + installer builds) and tagged releases
 ```
