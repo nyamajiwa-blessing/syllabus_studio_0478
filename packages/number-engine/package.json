@@ -1,0 +1,22 @@
+{
+  "name": "@ss/number-engine",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "description": "Number systems for 0478 topic 1.1: conversions with working, binary addition, logical shifts, two's complement, question generators",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@ss/question-engine": "workspace:*"
+  },
+  "devDependencies": {
+    "fast-check": "^4.0.0",
+    "typescript": "~6.0.3",
+    "vitest": "^5.0.0"
+  }
+}

@@ -16,12 +16,28 @@ export interface MarkPoint {
   marks: number;
 }
 
+/** One answer box in a multi-part question. */
+export interface AnswerPart {
+  id: string;
+  label: string;
+  kind: 'text' | 'choice';
+  /** Choices, for kind 'choice'. */
+  options?: string[];
+}
+
+/** A learner's answer: one string, or one string per part for multi-part questions. */
+export type QuestionResponse = string | Record<string, string>;
+
 export interface Question<Expected = unknown> {
   generatorId: string;
   seed: number;
   difficulty: Difficulty;
   syllabusRef: SyllabusRef;
   prompt: string;
+  /** Answer boxes for multi-part questions; the response is then keyed by part id. Omit for one text answer. */
+  parts?: AnswerPart[];
+  /** Fixed-width text shown under the prompt, e.g. binary numbers set out for column addition. */
+  display?: string;
   /** Generator-specific data the UI needs to render the question. */
   inputs: Record<string, unknown>;
   expected: Expected;

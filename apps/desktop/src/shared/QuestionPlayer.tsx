@@ -6,15 +6,16 @@ import {
   type Generator,
   type MarkResult,
 } from '@ss/question-engine';
-import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
-import { progressStore } from '../platform/progress';
+import { useMemo, useState, type FormEvent } from 'react';
+import { AnswerInputs, hasAnswer, QuestionText, toResponse } from './answers';
 import { useApp } from './app-store';
+import { recordAttempt } from './attempts';
 import { SyllabusBadge } from './SyllabusBadge';
 
 interface Props {
   moduleId: string;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  generator: Generator<any, string>;
+  generators: readonly Generator<any, any>[];
 }
 
 /**
@@ -22,66 +23,59 @@ interface Props {
  * instant marking, worked solution, and every attempt logged to progress.
  * Questions come from a set number, so a teacher can give the class "Set 4271".
  */
-export function QuestionPlayer({ moduleId, generator }: Props) {
+export function QuestionPlayer({ moduleId, generators }: Props) {
   const profileId = useApp((s) => s.activeProfileId);
+  const [generatorId, setGeneratorId] = useState(generators[0]?.id ?? '');
   const [setSeed, setSetSeed] = useState(randomSetSeed);
   const [setInput, setSetInput] = useState(String(setSeed));
   const [difficulty, setDifficulty] = useState<Difficulty>(1);
   const [index, setIndex] = useState(0);
-  const [answer, setAnswer] = useState('');
+  const [values, setValues] = useState<Record<string, string>>({});
   const [hintsShown, setHintsShown] = useState(0);
   const [result, setResult] = useState<MarkResult | null>(null);
-  const [saveError, setSaveError] = useState<string | null>(null);
-  const startedAt = useRef(0);
+  const [startedAt, setStartedAt] = useState(() => Date.now());
 
+  const generator = generators.find((g) => g.id === generatorId) ?? generators[0];
   const question = useMemo(
-    () => generator.generate(deriveSeed(setSeed, index), difficulty),
+    () => generator?.generate(deriveSeed(setSeed, index), difficulty),
     [generator, setSeed, index, difficulty],
   );
 
-  useEffect(() => {
-    startedAt.current = performance.now();
-  }, [question]);
-
-  const resetQuestion = () => {
-    setAnswer('');
+  const restart = (nextIndex = 0) => {
+    setIndex(nextIndex);
+    setValues({});
     setHintsShown(0);
     setResult(null);
-    setSaveError(null);
+    setStartedAt(Date.now());
   };
+
+  if (!generator || !question) return null;
 
   const applySet = (e: FormEvent) => {
     e.preventDefault();
     const n = Number(setInput);
     if (Number.isInteger(n) && n >= 0) {
       setSetSeed(n);
-      setIndex(0);
-      resetQuestion();
+      restart();
     }
   };
 
-  const check = async (e: FormEvent) => {
+  const check = (e: FormEvent) => {
     e.preventDefault();
-    if (result || !answer.trim()) return;
-    const marked = generator.mark(answer, question.expected);
+    if (result || !hasAnswer(question, values)) return;
+    const marked = generator.mark(toResponse(question, values), question.expected);
     setResult(marked);
-    if (!profileId) return;
-    try {
-      await (await progressStore()).record({
-        profileId,
-        moduleId,
-        syllabusRef: question.syllabusRef,
-        mode: 'practise',
-        generatorId: generator.id,
-        seed: question.seed,
-        score: marked.score,
-        maxScore: marked.maxScore,
-        durationMs: Math.round(performance.now() - startedAt.current),
-      });
-    } catch (err) {
-      console.error('Could not save attempt', err);
-      setSaveError('This attempt could not be saved to your progress.');
-    }
+    void recordAttempt({
+      profileId,
+      moduleId,
+      syllabusRef: question.syllabusRef,
+      mode: 'practise',
+      itemId: generator.id,
+      seed: question.seed,
+      score: marked.score,
+      maxScore: marked.maxScore,
+      durationMs: Date.now() - startedAt,
+    });
   };
 
   const correct = result !== null && result.score === result.maxScore;
@@ -89,6 +83,42 @@ export function QuestionPlayer({ moduleId, generator }: Props) {
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-end gap-4 text-sm">
+        {generators.length > 1 && (
+          <label className="flex flex-col gap-1 text-muted">
+            Topic
+            <select
+              value={generator.id}
+              onChange={(e) => {
+                setGeneratorId(e.target.value);
+                restart();
+              }}
+              className="rounded-md border border-line bg-surface px-2 py-1 text-fg"
+            >
+              {generators.map((g) => (
+                <option key={g.id} value={g.id}>
+                  {g.syllabusRefs[0]} · {g.title}
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
+        <label className="flex flex-col gap-1 text-muted">
+          Difficulty
+          <select
+            value={difficulty}
+            onChange={(e) => {
+              setDifficulty(Number(e.target.value) as Difficulty);
+              restart();
+            }}
+            className="rounded-md border border-line bg-surface px-2 py-1 text-fg"
+          >
+            {([1, 2, 3] as const).map((d) => (
+              <option key={d} value={d}>
+                {DIFFICULTY_LABELS[d]}
+              </option>
+            ))}
+          </select>
+        </label>
         <form onSubmit={applySet} className="flex items-end gap-2">
           <label className="flex flex-col gap-1 text-muted">
             Set number
@@ -103,24 +133,6 @@ export function QuestionPlayer({ moduleId, generator }: Props) {
             Load set
           </button>
         </form>
-        <label className="flex flex-col gap-1 text-muted">
-          Difficulty
-          <select
-            value={difficulty}
-            onChange={(e) => {
-              setDifficulty(Number(e.target.value) as Difficulty);
-              setIndex(0);
-              resetQuestion();
-            }}
-            className="rounded-md border border-line bg-surface px-2 py-1 text-fg"
-          >
-            {([1, 2, 3] as const).map((d) => (
-              <option key={d} value={d}>
-                {DIFFICULTY_LABELS[d]}
-              </option>
-            ))}
-          </select>
-        </label>
         <span className="ml-auto text-muted">
           Set {setSeed} · Question {index + 1}
         </span>
@@ -131,34 +143,16 @@ export function QuestionPlayer({ moduleId, generator }: Props) {
           <h2 className="font-semibold">{generator.title}</h2>
           <SyllabusBadge refs={[question.syllabusRef]} />
         </div>
-        <p className="text-lg">{question.prompt}</p>
+        <QuestionText question={question} />
 
-        <form onSubmit={check} className="flex flex-wrap gap-2">
-          <label htmlFor="answer" className="sr-only">
-            Your answer
-          </label>
-          <input
-            id="answer"
-            value={answer}
-            onChange={(e) => setAnswer(e.target.value)}
-            disabled={result !== null}
-            autoComplete="off"
-            spellCheck={false}
-            className="min-w-0 flex-1 rounded-md border border-line bg-bg px-3 py-2 font-code text-lg"
-          />
+        <form onSubmit={check} className="space-y-3">
+          <AnswerInputs question={question} values={values} onChange={setValues} disabled={result !== null} />
           {result === null ? (
             <button type="submit" className="rounded-md bg-accent px-4 py-2 font-semibold text-accent-fg">
               Check
             </button>
           ) : (
-            <button
-              type="button"
-              onClick={() => {
-                setIndex((i) => i + 1);
-                resetQuestion();
-              }}
-              className="rounded-md bg-accent px-4 py-2 font-semibold text-accent-fg"
-            >
+            <button type="button" onClick={() => restart(index + 1)} className="rounded-md bg-accent px-4 py-2 font-semibold text-accent-fg">
               Next question
             </button>
           )}
@@ -179,7 +173,7 @@ export function QuestionPlayer({ moduleId, generator }: Props) {
 
         {result && (
           <div role="status" className="space-y-3">
-            <p className={`font-semibold ${correct ? 'text-good' : 'text-bad'}`}>
+            <p className={`font-semibold ${correct ? 'text-good' : result.score > 0 ? 'text-warn' : 'text-bad'}`}>
               {correct ? '✓' : '✗'} {result.score} / {result.maxScore} mark{result.maxScore === 1 ? '' : 's'}
             </p>
             <ul className="space-y-1 text-sm">
@@ -195,7 +189,6 @@ export function QuestionPlayer({ moduleId, generator }: Props) {
                 ))}
               </ol>
             </details>
-            {saveError && <p className="text-sm text-bad">{saveError}</p>}
           </div>
         )}
       </article>

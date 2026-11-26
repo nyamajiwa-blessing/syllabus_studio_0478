@@ -2,6 +2,7 @@ import { lazy, Suspense, useState, type ComponentType, type LazyExoticComponent 
 import { findModule } from '../modules/catalog';
 import type { Mode } from '../platform/progress';
 import { useApp } from '../shared/app-store';
+import { GeneratorChallenge } from '../shared/GeneratorChallenge';
 import { QuestionPlayer } from '../shared/QuestionPlayer';
 import { PaperBadge, SyllabusBadge } from '../shared/SyllabusBadge';
 
@@ -24,13 +25,15 @@ const TOOLS: Record<string, Partial<Record<Mode, LazyExoticComponent<ComponentTy
     practise: lazy(() => import('../modules/logic/LogicPractise')),
     challenge: lazy(() => import('../modules/logic/LogicChallenge')),
   },
+  numbers: { explore: lazy(() => import('../modules/numbers/NumbersExplore')) },
 };
 
 export function ModuleScreen({ moduleId }: { moduleId: string }) {
   const navigate = useApp((s) => s.navigate);
   const module = findModule(moduleId);
   const tools = TOOLS[moduleId] ?? {};
-  const generator = module?.generators[0];
+  const generators = module?.generators ?? [];
+  const generator = generators[0];
   const [mode, setMode] = useState<Mode>(tools.practise || generator || !tools.explore ? 'practise' : 'explore');
   const Tool = tools[mode];
 
@@ -70,7 +73,9 @@ export function ModuleScreen({ moduleId }: { moduleId: string }) {
             <Tool />
           </Suspense>
         ) : mode === 'practise' && generator ? (
-          <QuestionPlayer moduleId={module.id} generator={generator} />
+          <QuestionPlayer moduleId={module.id} generators={generators} />
+        ) : mode === 'challenge' && generator ? (
+          <GeneratorChallenge moduleId={module.id} generators={generators} />
         ) : (
           <Placeholder phase={module.phase} />
         )}

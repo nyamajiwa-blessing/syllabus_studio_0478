@@ -1,4 +1,5 @@
-import { denaryToBinary, type Generator } from '@ss/question-engine';
+import { NUMBER_GENERATORS } from '@ss/number-engine';
+import type { Generator } from '@ss/question-engine';
 import type { Mode } from '../platform/progress';
 
 export type Paper = 1 | 2;
@@ -14,7 +15,7 @@ export interface ModuleInfo {
   phase: number;
   /** Practise-mode generators available so far. */
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  generators: Generator<any, string>[];
+  generators: Generator<any, any>[];
   /** Modes with a working tool (registered in screens/ModuleScreen.tsx). */
   tools?: Mode[];
 }
@@ -62,7 +63,8 @@ export const MODULES: readonly ModuleInfo[] = [
     paper: 1,
     syllabusRefs: ['1.1.1', '1.1.2', '1.1.3', '1.1.4', '1.1.5', '1.1.6'],
     phase: 4,
-    generators: [denaryToBinary],
+    generators: NUMBER_GENERATORS,
+    tools: ['explore'],
   },
   {
     id: 'fde',

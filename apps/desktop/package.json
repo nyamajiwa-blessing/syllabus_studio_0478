@@ -21,6 +21,7 @@
     "@lezer/highlight": "^1.2.5",
     "@ss/content": "workspace:*",
     "@ss/logic-engine": "workspace:*",
+    "@ss/number-engine": "workspace:*",
     "@ss/pseudocode-engine": "workspace:*",
     "@ss/question-engine": "workspace:*",
     "@ss/trace-engine": "workspace:*",
