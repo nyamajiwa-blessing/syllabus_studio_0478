@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "id": "syllabus-studio.logic-problems",
+  "title": "Logic problem statements",
+  "version": "1.0.0",
+  "author": "SyllabusStudio-0478",
+  "description": "Problem statements for drawing logic circuits, writing expressions and completing truth tables (10.3).",
+  "syllabus": "0478 2026-2028 v6",
+  "items": [
+    {
+      "kind": "logic-problem",
+      "id": "window-alarm",
+      "syllabusRefs": ["10.3(a)"],
+      "statement": "An alarm, X, sounds (X = 1) when a window is open (A = 1) and the alarm is set (B = 1).",
+      "inputs": ["A", "B"],
+      "expression": "X = A AND B"
+    },
+    {
+      "kind": "logic-problem",
+      "id": "hall-light",
+      "syllabusRefs": ["10.3(a)"],
+      "statement": "A hall light, X, comes on (X = 1) when switch A is on (A = 1) or switch B is on (B = 1).",
+      "inputs": ["A", "B"],
+      "expression": "X = A OR B"
+    },
+    {
+      "kind": "logic-problem",
+      "id": "motor-stop",
+      "syllabusRefs": ["10.3(a)"],
+      "statement": "A motor, X, runs (X = 1) when the start button is pressed (A = 1) and the emergency stop is not pressed (B = 0).",
+      "inputs": ["A", "B"],
+      "expression": "X = A AND NOT B"
+    },
+    {
+      "kind": "logic-problem",
+      "id": "stair-light",
+      "syllabusRefs": ["10.3(a)"],
+      "statement": "A stair light, X, is controlled by two switches, A and B. The light is on (X = 1) when exactly one of the switches is on.",
+      "inputs": ["A", "B"],
+      "expression": "X = A XOR B"
+    },
+    {
+      "kind": "logic-problem",
+      "id": "guard-sensors",
+      "syllabusRefs": ["10.3(a)"],
+      "statement": "A machine, X, keeps running (X = 1) unless both guard sensors detect a hand (A = 1 and B = 1).",
+      "inputs": ["A", "B"],
+      "expression": "X = A NAND B"
+    },
+    {
+      "kind": "logic-problem",
+      "id": "room-heater",
+      "syllabusRefs": ["10.3(a)"],
+      "statement": "A heater, X, is on (X = 1) only when neither window A nor window B is open (A = 1 means window A is open, B = 1 means window B is open).",
+      "inputs": ["A", "B"],
+      "expression": "X = A NOR B"
+    },
+    {
+      "kind": "logic-problem",
+      "id": "greenhouse-fan",
+      "syllabusRefs": ["10.3(a)"],
+      "statement": "A greenhouse fan, X, switches on (X = 1) when the temperature is too high (A = 1) or the humidity is too high (B = 1), and the roof window is closed (C = 0).",
+      "inputs": ["A", "B", "C"],
+      "expression": "X = (A OR B) AND NOT C"
+    },
+    {
+      "kind": "logic-problem",
+      "id": "seatbelt-warning",
+      "syllabusRefs": ["10.3(a)"],
+      "statement": "A warning light, X, comes on (X = 1) if the engine is running (A = 1) and the seat belt is not fastened (B = 0), or if a door is open (C = 1).",
+      "inputs": ["A", "B", "C"],
+      "expression": "X = (A AND NOT B) OR C"
+    },
+    {
+      "kind": "logic-problem",
+      "id": "vending-machine",
+      "syllabusRefs": ["10.3(a)"],
+      "statement": "A vending machine releases a drink (X = 1) when a coin has been inserted (A = 1) and a button is pressed (B = 1) and the machine is not empty (C = 0).",
+      "inputs": ["A", "B", "C"],
+      "expression": "X = A AND B AND NOT C"
+    },
+    {
+      "kind": "logic-problem",
+      "id": "water-pump",
+      "syllabusRefs": ["10.3(a)"],
+      "statement": "A water pump, X, runs (X = 1) when the tank is low (A = 1) and either the mains power is on (B = 1) or the backup battery is charged (C = 1).",
+      "inputs": ["A", "B", "C"],
+      "expression": "X = A AND (B OR C)"
+    },
+    {
+      "kind": "logic-problem",
+      "id": "night-sprinkler",
+      "syllabusRefs": ["10.3(a)"],
+      "statement": "A garden sprinkler, X, turns on (X = 1) when the soil is dry (A = 1) and it is not raining (B = 0) and it is night time (C = 1).",
+      "inputs": ["A", "B", "C"],
+      "expression": "X = (A AND NOT B) AND C"
+    },
+    {
+      "kind": "logic-problem",
+      "id": "lift-door",
+      "syllabusRefs": ["10.3(a)"],
+      "statement": "A lift door, X, opens (X = 1) when the lift is level with a floor (A = 1) and exactly one of the two door-open buttons, B and C, is pressed.",
+      "inputs": ["A", "B", "C"],
+      "expression": "X = A AND (B XOR C)"
+    },
+    {
+      "kind": "logic-problem",
+      "id": "two-conditions",
+      "syllabusRefs": ["10.3(a)"],
+      "statement": "The output X is 1 if: A = 1 and B = 0, or B = 1 and C = 1.",
+      "inputs": ["A", "B", "C"],
+      "expression": "X = (A AND NOT B) OR (B AND C)"
+    },
+    {
+      "kind": "logic-problem",
+      "id": "neither-or-override",
+      "syllabusRefs": ["10.3(a)"],
+      "statement": "A security gate, X, opens (X = 1) if neither sensor A nor sensor B detects a vehicle (A = 0 and B = 0), or if the manual override is on (C = 1).",
+      "inputs": ["A", "B", "C"],
+      "expression": "X = (A NOR B) OR C"
+    },
+    {
+      "kind": "logic-problem",
+      "id": "boiler",
+      "syllabusRefs": ["10.3(a)"],
+      "statement": "A boiler, X, fires (X = 1) when heating is requested (A = 1) and the water pressure is not low (B = 0), or when hot water is requested (C = 1) and the water pressure is not low (B = 0).",
+      "inputs": ["A", "B", "C"],
+      "expression": "X = (A AND NOT B) OR (C AND NOT B)"
+    }
+  ]
+}

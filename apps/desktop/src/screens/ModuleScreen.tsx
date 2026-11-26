@@ -19,6 +19,11 @@ const TOOLS: Record<string, Partial<Record<Mode, LazyExoticComponent<ComponentTy
     practise: lazy(() => import('../modules/trace/TracePractise')),
     challenge: lazy(() => import('../modules/trace/TraceChallenge')),
   },
+  logic: {
+    explore: lazy(() => import('../modules/logic/LogicExplore')),
+    practise: lazy(() => import('../modules/logic/LogicPractise')),
+    challenge: lazy(() => import('../modules/logic/LogicChallenge')),
+  },
 };
 
 export function ModuleScreen({ moduleId }: { moduleId: string }) {

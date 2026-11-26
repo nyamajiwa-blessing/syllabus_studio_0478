@@ -1,0 +1,23 @@
+{
+  "name": "@ss/logic-engine",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "description": "Logic gates for 0478 topic 10: expressions, circuits, truth tables, conversion and marking",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@ss/question-engine": "workspace:*"
+  },
+  "devDependencies": {
+    "@ss/content": "workspace:*",
+    "fast-check": "^4.0.0",
+    "typescript": "~6.0.3",
+    "vitest": "^5.0.0"
+  }
+}

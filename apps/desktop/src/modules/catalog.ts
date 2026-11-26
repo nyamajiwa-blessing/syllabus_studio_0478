@@ -52,6 +52,7 @@ export const MODULES: readonly ModuleInfo[] = [
     syllabusRefs: ['10.1', '10.2', '10.3'],
     phase: 3,
     generators: [],
+    tools: ['explore', 'practise', 'challenge'],
   },
   {
     id: 'numbers',

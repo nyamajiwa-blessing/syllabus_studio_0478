@@ -30,6 +30,8 @@
   --code-operator: #374151;
   --run-current: #fff3b0;
   --run-error: #fde2e0;
+  --wire-on: #c2410c;
+  --wire-off: #8a929e;
   --root-size: 16px;
   color-scheme: light;
 }
@@ -58,6 +60,8 @@
   --code-operator: #c9ced6;
   --run-current: #4a4214;
   --run-error: #5a2420;
+  --wire-on: #fbbf24;
+  --wire-off: #6b7280;
   color-scheme: dark;
 }
 
@@ -85,6 +89,8 @@
   --code-operator: #000000;
   --run-current: #ffe866;
   --run-error: #ffc8c2;
+  --wire-on: #b23a00;
+  --wire-off: #5c5c5c;
   --root-size: 21px;
   color-scheme: light;
 }

@@ -1,7 +1,7 @@
 import { DEFAULT_MARK_OPTIONS, type MarkOptions } from '@ss/trace-engine';
 import { useEffect, useState } from 'react';
 import { openStore } from '../../platform/kv';
-import { progressStore, type Mode } from '../../platform/progress';
+import { recordAttempt as recordShared } from '../../shared/attempts';
 
 const SETTINGS = 'settings.json';
 const MARK_OPTIONS_KEY = 'trace.markOptions';
@@ -54,32 +54,9 @@ export function MarkOptionsControls({ options, onChange }: { options: MarkOption
   );
 }
 
-export async function recordAttempt(a: {
-  profileId: string | null;
-  syllabusRef: string;
-  mode: Mode;
-  itemId: string;
-  seed: number;
-  score: number;
-  maxScore: number;
-  durationMs: number;
-}): Promise<void> {
-  if (!a.profileId) return;
-  try {
-    await (await progressStore()).record({
-      profileId: a.profileId,
-      moduleId: 'trace',
-      syllabusRef: a.syllabusRef,
-      mode: a.mode,
-      generatorId: `trace:${a.itemId}`,
-      seed: a.seed,
-      score: a.score,
-      maxScore: a.maxScore,
-      durationMs: a.durationMs,
-    });
-  } catch (e) {
-    console.error('Could not save attempt', e);
-  }
+/** Save a trace-table attempt (module M2). */
+export function recordAttempt(a: Omit<Parameters<typeof recordShared>[0], 'moduleId'>): Promise<void> {
+  return recordShared({ ...a, moduleId: 'trace' });
 }
 
 export function ItemPicker<T extends { id: string; title: string }>({
