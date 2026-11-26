@@ -23,6 +23,7 @@
     "@ss/cpu-engine": "workspace:*",
     "@ss/logic-engine": "workspace:*",
     "@ss/media-engine": "workspace:*",
+    "@ss/network-engine": "workspace:*",
     "@ss/number-engine": "workspace:*",
     "@ss/pseudocode-engine": "workspace:*",
     "@ss/question-engine": "workspace:*",

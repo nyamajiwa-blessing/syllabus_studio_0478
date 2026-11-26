@@ -239,6 +239,9 @@ importers:
       '@ss/media-engine':
         specifier: workspace:*
         version: link:../../packages/media-engine
+      '@ss/network-engine':
+        specifier: workspace:*
+        version: link:../../packages/network-engine
       '@ss/number-engine':
         specifier: workspace:*
         version: link:../../packages/number-engine
@@ -348,6 +351,22 @@ importers:
         version: 5.1.1(@types/node@24.19.2)(vite@8.3.8(@types/node@24.19.2)(jiti@2.7.0))
 
   packages/media-engine:
+    dependencies:
+      '@ss/question-engine':
+        specifier: workspace:*
+        version: link:../question-engine
+    devDependencies:
+      fast-check:
+        specifier: ^4.0.0
+        version: 4.11.0
+      typescript:
+        specifier: ~6.0.3
+        version: 6.0.3
+      vitest:
+        specifier: ^5.0.0
+        version: 5.1.1(@types/node@24.19.2)(vite@8.3.8(@types/node@24.19.2)(jiti@2.7.0))
+
+  packages/network-engine:
     dependencies:
       '@ss/question-engine':
         specifier: workspace:*

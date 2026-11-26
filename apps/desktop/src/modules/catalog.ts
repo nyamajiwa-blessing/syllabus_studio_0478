@@ -1,5 +1,6 @@
 import { FDE_GENERATORS } from '@ss/cpu-engine';
 import { MEDIA_GENERATORS } from '@ss/media-engine';
+import { NETWORK_GENERATORS } from '@ss/network-engine';
 import { NUMBER_GENERATORS } from '@ss/number-engine';
 import type { Generator } from '@ss/question-engine';
 import { SQL_GENERATORS } from './sql/content';
@@ -122,7 +123,9 @@ export const MODULES: readonly ModuleInfo[] = [
     paper: 1,
     syllabusRefs: ['2.1.1', '2.2.1', '2.2.2', '2.2.3', '2.2.4'],
     phase: 9,
-    generators: [],
+    // Check digits (2.2.3) are taught in M8; their questions are shared here.
+    generators: [...NETWORK_GENERATORS, ...VALIDATION_GENERATORS.filter((g) => g.id.startsWith('checkdigit.'))],
+    tools: ['explore'],
   },
 ];
 

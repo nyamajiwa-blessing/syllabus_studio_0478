@@ -15,6 +15,7 @@ packages/trace-engine    Trace-table generation, lenient marking, spot-the-bug f
 packages/logic-engine    Logic expressions, circuits, truth tables, auto-layout, structural marking
 packages/cpu-engine      Teaching CPU: instruction set, assembler, micro-step FDE cycle, live quiz, performance model
 packages/media-engine    Sampling and quantisation, colour depth and palettes, file sizes with 1024-based working, RLE, generators
+packages/network-engine  Packets and routing, interference, parity and parity blocks, checksums, echo checks, ARQ timeline, generators
 packages/number-engine   Number conversions with working, binary addition, shifts, two's complement, generators
 packages/sql-engine      The 0478 SQL subset: parser, executor, clause-by-clause marking, generators
 packages/validation-engine Validation checks, pseudocode export, test data, check digits, generators
