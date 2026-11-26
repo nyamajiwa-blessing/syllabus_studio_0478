@@ -30,6 +30,10 @@ const TOOLS: Record<string, Partial<Record<Mode, LazyExoticComponent<ComponentTy
     explore: lazy(() => import('../modules/sql/SqlExplore')),
     practise: lazy(() => import('../modules/sql/SqlPractise')),
   },
+  validation: {
+    explore: lazy(() => import('../modules/validation/ValidationExplore')),
+    practise: lazy(() => import('../modules/validation/ValidationPractise')),
+  },
 };
 
 export function ModuleScreen({ moduleId }: { moduleId: string }) {

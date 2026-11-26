@@ -93,7 +93,7 @@ export function AnswerInputs({
 export function QuestionText({ question }: { question: Question }) {
   return (
     <>
-      <p className="text-lg">{question.prompt}</p>
+      <p className="text-lg whitespace-pre-line">{question.prompt}</p>
       {question.display && <pre className="w-fit rounded-md bg-surface-2 px-4 py-2 font-code text-xl leading-relaxed">{question.display}</pre>}
       {question.tables?.map((t, i) => <DataTable key={i} caption={t.caption} columns={t.columns} rows={t.rows} maxHeight="14rem" />)}
     </>

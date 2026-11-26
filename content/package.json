@@ -6,6 +6,7 @@
   "exports": {
     "./trace-tables.json": "./packs/trace-tables.json",
     "./logic-problems.json": "./packs/logic-problems.json",
-    "./sql-datasets.json": "./packs/sql-datasets.json"
+    "./sql-datasets.json": "./packs/sql-datasets.json",
+    "./check-digits.json": "./packs/check-digits.json"
   }
 }

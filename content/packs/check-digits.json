@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "id": "syllabus-studio.check-digits",
+  "title": "Check-digit algorithms",
+  "version": "1.0.0",
+  "author": "SyllabusStudio-0478",
+  "description": "Weighted-modulus check-digit algorithms for 2.2.3. Weights are applied to the data digits from left to right, repeating if the list is shorter than the data.",
+  "syllabus": "0478 2026-2028 v6",
+  "items": [
+    {
+      "kind": "check-digit-algorithm",
+      "id": "isbn-13",
+      "syllabusRefs": ["2.2.3"],
+      "name": "ISBN-13 (books)",
+      "weights": [1, 3],
+      "modulus": 10,
+      "method": "complement",
+      "dataLength": 12
+    },
+    {
+      "kind": "check-digit-algorithm",
+      "id": "ean-13",
+      "syllabusRefs": ["2.2.3"],
+      "name": "EAN-13 (product barcodes)",
+      "weights": [1, 3],
+      "modulus": 10,
+      "method": "complement",
+      "dataLength": 12
+    },
+    {
+      "kind": "check-digit-algorithm",
+      "id": "isbn-10",
+      "syllabusRefs": ["2.2.3"],
+      "name": "ISBN-10 (older books)",
+      "weights": [10, 9, 8, 7, 6, 5, 4, 3, 2],
+      "modulus": 11,
+      "method": "complement",
+      "tenSymbol": "X",
+      "dataLength": 9
+    },
+    {
+      "kind": "check-digit-algorithm",
+      "id": "product-mod-11",
+      "syllabusRefs": ["2.2.3"],
+      "name": "Product code (weights 5 4 3 2, modulus 11)",
+      "weights": [5, 4, 3, 2],
+      "modulus": 11,
+      "method": "complement",
+      "tenSymbol": "X",
+      "dataLength": 4
+    },
+    {
+      "kind": "check-digit-algorithm",
+      "id": "student-id-mod-10",
+      "syllabusRefs": ["2.2.3"],
+      "name": "Student ID (weights 1 to 6, remainder mod 10)",
+      "weights": [1, 2, 3, 4, 5, 6],
+      "modulus": 10,
+      "method": "remainder",
+      "dataLength": 6
+    }
+  ]
+}

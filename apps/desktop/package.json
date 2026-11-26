@@ -26,6 +26,7 @@
     "@ss/question-engine": "workspace:*",
     "@ss/sql-engine": "workspace:*",
     "@ss/trace-engine": "workspace:*",
+    "@ss/validation-engine": "workspace:*",
     "@tauri-apps/api": "^2.12.5",
     "@tauri-apps/plugin-log": "^2.10.2",
     "@tauri-apps/plugin-sql": "^2.6.0",

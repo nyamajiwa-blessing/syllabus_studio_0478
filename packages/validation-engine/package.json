@@ -1,0 +1,24 @@
+{
+  "name": "@ss/validation-engine",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "description": "Validation checks, pseudocode export, test-data classification, check digits and question generators (7.5, 7.6, 2.2.3)",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@ss/question-engine": "workspace:*"
+  },
+  "devDependencies": {
+    "@ss/content": "workspace:*",
+    "@ss/pseudocode-engine": "workspace:*",
+    "fast-check": "^4.0.0",
+    "typescript": "~6.0.3",
+    "vitest": "^5.0.0"
+  }
+}

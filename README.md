@@ -15,6 +15,7 @@ packages/trace-engine    Trace-table generation, lenient marking, spot-the-bug f
 packages/logic-engine    Logic expressions, circuits, truth tables, auto-layout, structural marking
 packages/number-engine   Number conversions with working, binary addition, shifts, two's complement, generators
 packages/sql-engine      The 0478 SQL subset: parser, executor, clause-by-clause marking, generators
+packages/validation-engine Validation checks, pseudocode export, test data, check digits, generators
 content/                 Bundled content packs (JSON), e.g. trace programs and planted-bug programs
 docs/                    Plan, content-pack schema
 .github/workflows/       CI (checks + installer builds) and tagged releases

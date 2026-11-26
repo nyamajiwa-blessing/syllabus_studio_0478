@@ -164,6 +164,7 @@ export type ContentItem = z.infer<typeof contentItemSchema>;
 export type TraceProgram = z.infer<typeof traceProgramSchema>;
 export type BugProgram = z.infer<typeof bugProgramSchema>;
 export type SqlDataset = z.infer<typeof sqlDatasetSchema>;
+export type CheckDigitAlgorithm = z.infer<typeof checkDigitAlgorithmSchema>;
 export type SqlFieldType = z.infer<typeof sqlFieldTypeSchema>;
 
 export type ParseResult =
