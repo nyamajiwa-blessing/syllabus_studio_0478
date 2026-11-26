@@ -1,12 +1,19 @@
-# SyllabusStudio-0478 v0.1: classroom pilot guide
+# SyllabusStudio-0478 v0.2: classroom pilot guide
 
-Version 0.1 is a pilot of the first three tools, which cover Paper 2 skills from the Cambridge IGCSE Computer Science 0478 syllabus (2026–2028):
+Version 0.2 is a pilot of six tools from the Cambridge IGCSE Computer Science 0478 syllabus (2026–2028). Version 0.1 had M1–M3; v0.2 adds M4, M7 and M8:
 
 | Tool | Syllabus | What learners do |
 |------|----------|------------------|
 | **M1 Pseudocode Interpreter** | 7.2(c), 7.3, 7.4, 7.9, 8.1–8.3 | Write, run and step through exam-style pseudocode |
 | **M2 Trace Table Trainer** | 7.7, 7.8 | Complete trace tables and find and fix errors in programs |
 | **M3 Logic Circuit Builder** | 10.1–10.3 | Build circuits and convert between statements, expressions, circuits and truth tables |
+| **M4 Number Systems Suite** *(new)* | 1.1.1–1.1.6 | Convert between binary, denary and hex with working; binary addition and overflow; logical shifts; two's complement |
+| **M7 SQL Sandbox** *(new)* | 9.1–9.4 | Design single-table databases and write the 0478 subset of SQL |
+| **M8 Validation & Test Data Lab** *(new)* | 7.5, 7.6, 2.2.3 | Validation and verification checks, normal/abnormal/extreme/boundary test data, check digits |
+
+M4 is Paper 1; the others are Paper 2.
+
+**Upgrading from v0.1:** run the v0.2 installer over the top. Learner profiles and progress are kept.
 
 Everything works offline. There are no accounts and no internet connection is needed.
 
@@ -18,8 +25,8 @@ Everything works offline. There are no accounts and no internet connection is ne
 
 Two installers are provided. Use one of them:
 
-- **`SyllabusStudio-0478_0.1.0_x64-setup.exe`** installs for the signed-in user only and **needs no administrator rights**. Use this on locked-down lab PCs.
-- **`SyllabusStudio-0478_0.1.0_x64_en-US.msi`** is for IT staff deploying to many PCs (for example with Group Policy). It needs administrator rights.
+- **`SyllabusStudio-0478_0.2.0_x64-setup.exe`** installs for the signed-in user only and **needs no administrator rights**. Use this on locked-down lab PCs.
+- **`SyllabusStudio-0478_0.2.0_x64_en-US.msi`** is for IT staff deploying to many PCs (for example with Group Policy). It needs administrator rights.
 
 **The pilot build is not code-signed**, so Windows SmartScreen shows a warning the first time:
 
@@ -36,7 +43,7 @@ The app needs **Microsoft Edge WebView2**, which is already installed on Windows
 Each release includes `SHA256SUMS.txt`. In PowerShell:
 
 ```powershell
-Get-FileHash .\SyllabusStudio-0478_0.1.0_x64-setup.exe -Algorithm SHA256
+Get-FileHash .\SyllabusStudio-0478_0.2.0_x64-setup.exe -Algorithm SHA256
 ```
 
 The value shown should match the line for that file in `SHA256SUMS.txt`.
@@ -44,7 +51,7 @@ The value shown should match the line for that file in `SHA256SUMS.txt`.
 ### Linux (Ubuntu 22.04+ / Debian 12+)
 
 - **AppImage:** make it executable (`chmod +x SyllabusStudio-0478_*.AppImage`) and run it. Nothing is installed.
-- **.deb:** `sudo apt install ./SyllabusStudio-0478_0.1.0_amd64.deb` (use the exact file name you downloaded)
+- **.deb:** `sudo apt install ./SyllabusStudio-0478_0.2.0_amd64.deb` (use the exact file name you downloaded)
 
 The Linux builds come from the automated build server and have not yet been tried on lab hardware. Please report any problems.
 
@@ -70,7 +77,7 @@ Every tool has three tabs: **Explore** (sandbox), **Practise** (feedback straigh
 
 ### Set numbers: giving the whole class the same questions
 
-Where you see a **Set number** box (M3 Challenge, and generated practice questions), everyone who types the same number gets the same questions. Write it on the board, e.g. *“Set 4271”*.
+Where you see a **Set number** box (Challenge tabs, and generated practice questions), everyone who types the same number gets the same questions. Write it on the board, e.g. *“Set 4271”*.
 
 ### M1 Pseudocode Interpreter
 
@@ -104,15 +111,47 @@ Where you see a **Set number** box (M3 Challenge, and generated practice questio
 - **Challenge**: five mixed questions from one set number, marked at the end with model answers.
 - **Connections (keyboard wiring)**, under the canvas, lets learners build a circuit without a mouse.
 
+### M4 Number Systems Suite
+
+- **Explore** has five tools:
+  - **Converter**: binary, denary and hex, showing the working by place values, by subtracting place values, or by dividing by 2. Learners can click bits to set a number.
+  - **Hex in context**: hex used for MAC addresses, error codes, colour codes and memory contents.
+  - **Binary addition**: 8-bit addition with carries shown, and overflow flagged.
+  - **Logical shifts**: left and right shifts, with the bits that are lost and the 0s filled in highlighted.
+  - **Two's complement**: 8-bit values from −128 to 127, where the leftmost bit is worth −128.
+- **Practise** and **Challenge** generate conversion, addition, shift and two's complement questions.
+
+### M7 SQL Sandbox
+
+- **Explore**: write and run queries against five ready-made tables, such as a school library and sports-day results. Uses only the 0478 subset: `SELECT`, `FROM`, `WHERE` (with `AND` and `OR`), `ORDER BY` (`ASC`/`DESC`), `SUM` and `COUNT`.
+- **Practise** has four kinds of work:
+  - **Questions**: write a query that gives exactly the output shown. Feedback says which part of the query is wrong (missing or extra rows, wrong order, wrong fields).
+  - **Predict the output**: fill in the table a query would give.
+  - **Complete the script**: fill the gaps in a query.
+  - **Table designer**: choose a data type for each field and pick the primary key.
+- **Challenge**: a mixed set of questions from one set number, marked at the end.
+
+### M8 Validation & Test Data Lab
+
+- **Explore** has four tools:
+  - **Validation rules**: build range, length, type, presence, format and check-digit checks for a field and try data against them. **Open as pseudocode…** sends the rules to M1 as a program learners can run.
+  - **Verification**: double entry and visual checks on a form.
+  - **Test data**: give a rule, and see each value sorted into normal, abnormal, extreme and boundary data with an explanation.
+  - **Check digits**: calculate and check ISBN-13, EAN-13, ISBN-10, modulo-10 and modulo-11 check digits, and see which errors (one wrong digit, two digits swapped) each method catches.
+- **Practise** and **Challenge**: naming checks, which check rejects some data, classifying and choosing test data, calculating and checking check digits, and verification.
+- **Boundary data** is marked as a pair: the largest or smallest accepted value with the rejected value next to it, e.g. *0 and 1* for a range starting at 1. Extreme values also count as one half of a boundary pair.
+
 ---
 
-## 4. Known limitations in v0.1
+## 4. Known limitations in v0.2
 
 - **No teacher mode yet**: learners can change marking options, and results can't yet be exported as CSV. These are planned for a later version.
-- **Content is still growing**: 14 pseudocode examples, 16 trace-table programs, 9 spot-the-bug programs and 15 logic problems. Teachers can't add their own content yet.
+- **Content is still growing**: 14 pseudocode examples, 16 trace-table programs, 9 spot-the-bug programs, 15 logic problems, 5 SQL tables and 5 check-digit methods. Teachers can't add their own content yet.
+- **M1 has Explore only**: Practise and Challenge for the pseudocode tool are planned.
+- **Test-data definitions** in M8 are close to, but not yet word-for-word, the syllabus wording.
 - **Unsigned build**: the SmartScreen warning described above.
 - **Linux**: not yet tested on school hardware.
-- Tools M4–M9 (number systems, FDE cycle, sound and images, SQL, validation, networks) show *“planned for delivery phase N”*.
+- Tools M5, M6 and M9 (FDE cycle, sound and images, networks) show *“planned for delivery phase N”*.
 
 ---
 
@@ -122,7 +161,7 @@ Please note anything about:
 
 1. **Installing**: did SmartScreen, antivirus or permissions cause problems? How long did installation take?
 2. **Speed**: start-up time, and any slowness on lab PCs (please note the PC model and RAM).
-3. **Accuracy**: any pseudocode that ran differently from how you would mark it, any trace table you disagree with, and any logic answer marked wrongly.
+3. **Accuracy**: any pseudocode that ran differently from how you would mark it, any trace table you disagree with, and any logic, number, SQL or test-data answer marked wrongly.
 4. **Wording**: error messages or feedback that learners found confusing.
 5. **Classroom use**: what worked, what learners got stuck on, and what you'd want next.
 

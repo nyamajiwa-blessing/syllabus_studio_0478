@@ -25,10 +25,16 @@ export function openStore(file: string): Promise<KeyValueStore> {
 
 async function openTauriStore(file: string): Promise<KeyValueStore> {
   const { load } = await import('@tauri-apps/plugin-store');
-  const store = await load(file, { autoSave: 200 });
+  // Write every change to disk straight away (writes are rare: settings, profiles,
+  // drafts), so nothing is lost if the PC is switched off or the app is killed
+  // within a debounce window.
+  const store = await load(file, { autoSave: false });
   return {
     get: <T,>(key: string) => store.get<T>(key),
-    set: (key, value) => store.set(key, value),
+    set: async (key, value) => {
+      await store.set(key, value);
+      await store.save();
+    },
   };
 }
 

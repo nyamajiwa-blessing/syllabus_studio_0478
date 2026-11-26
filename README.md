@@ -50,7 +50,7 @@ Everything stays on the computer, in folders that belong to the signed-in OS use
 
 ## Releases
 
-Push a tag such as `v0.1.0`. The release workflow builds Windows and Linux installers, attaches them to a **draft** GitHub Release with a `SHA256SUMS.txt`, and waits for you to publish it. Builds are unsigned; the release notes point users to the SmartScreen "More info → Run anyway" steps.
+Push a tag such as `v0.2.0`. The release workflow builds Windows and Linux installers, attaches them to a **draft** GitHub Release with a `SHA256SUMS.txt`, and waits for you to publish it. Builds are unsigned; the release notes point users to the SmartScreen "More info → Run anyway" steps.
 
 ## Known limitation: Windows Application Control
 
