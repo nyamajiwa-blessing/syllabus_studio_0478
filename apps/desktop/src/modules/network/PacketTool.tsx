@@ -121,7 +121,7 @@ export function PacketTool() {
       </div>
 
       <figure className="rounded-lg border border-line bg-surface p-3">
-        <svg viewBox="0 0 720 360" className="h-auto w-full max-w-4xl" role="img" aria-label="Network of routers between the sender and the receiver">
+        <svg viewBox="0 0 720 360" className="h-auto w-full max-w-4xl" role="group" aria-label="Network of routers between the sender and the receiver. Each link is a button.">
           {LINKS.map((l) => {
             const a = node(l.a);
             const b = node(l.b);

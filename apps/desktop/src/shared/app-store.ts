@@ -15,7 +15,8 @@ export type Route =
   | { screen: 'home' }
   | { screen: 'module'; moduleId: string }
   | { screen: 'progress' }
-  | { screen: 'profiles' };
+  | { screen: 'profiles' }
+  | { screen: 'teacher' };
 
 interface AppState {
   ready: boolean;

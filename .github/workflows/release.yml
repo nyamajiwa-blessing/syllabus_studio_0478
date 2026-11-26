@@ -47,7 +47,7 @@ jobs:
           tagName: ${{ github.ref_name }}
           releaseName: SyllabusStudio-0478 ${{ github.ref_name }}
           releaseBody: |
-            Unsigned builds. See the install guide for the Windows SmartScreen "More info → Run anyway" steps.
+            Unsigned builds. The teacher guide (docs/teacher-guide.md) has the Windows SmartScreen "More info → Run anyway" steps, installation and the teacher area.
             Verify downloads against the SHA-256 checksums below.
           releaseDraft: true
           prerelease: ${{ startsWith(github.ref_name, 'v0.') }}

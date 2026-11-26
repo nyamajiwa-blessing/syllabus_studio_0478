@@ -16,7 +16,7 @@ import {
   type SceneId,
   type SizeUnit,
 } from '@ss/media-engine';
-import { useMemo, useRef, useState, type PointerEvent } from 'react';
+import { useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
 import { BitmapView, SizeWorkingPanel } from './shared';
 
 const RESOLUTIONS = [64, 32, 16, 8, 4] as const;
@@ -112,6 +112,9 @@ function PixelEditor() {
   const [colour, setColour] = useState(0x000000);
   const [unit, setUnit] = useState<SizeUnit>('byte');
   const painting = useRef(false);
+  // Keyboard cursor: arrow keys move it, Space or Enter paints.
+  const [cursor, setCursor] = useState(0);
+  const [keyboard, setKeyboard] = useState(false);
   const cell = Math.floor(EDITOR_PX / image.width);
 
   const changeDepth = (d: ColourDepth) => {
@@ -120,15 +123,35 @@ function PixelEditor() {
     setColour((c) => nearestColour(c, d));
   };
 
+  const paint = (i: number) => {
+    if (image.pixels[i] === colour) return;
+    setImage((img) => ({ ...img, pixels: img.pixels.map((p, k) => (k === i ? colour : p)) }));
+  };
+
   const paintAt = (e: PointerEvent<HTMLDivElement>) => {
     const box = e.currentTarget.getBoundingClientRect();
     const x = Math.floor(((e.clientX - box.left) / box.width) * image.width);
     const y = Math.floor(((e.clientY - box.top) / box.height) * image.height);
     if (x < 0 || y < 0 || x >= image.width || y >= image.height) return;
-    const i = y * image.width + x;
-    if (image.pixels[i] === colour) return;
-    setImage((img) => ({ ...img, pixels: img.pixels.map((p, k) => (k === i ? colour : p)) }));
+    setKeyboard(false);
+    paint(y * image.width + x);
   };
+
+  const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
+    const w = image.width;
+    const c = Math.min(cursor, w * w - 1);
+    const moves: Record<string, number> = { ArrowLeft: c % w > 0 ? -1 : 0, ArrowRight: c % w < w - 1 ? 1 : 0, ArrowUp: c >= w ? -w : 0, ArrowDown: c < w * (w - 1) ? w : 0 };
+    if (e.key in moves) {
+      e.preventDefault();
+      setKeyboard(true);
+      setCursor(c + (moves[e.key] as number));
+    } else if (e.key === ' ' || e.key === 'Enter') {
+      e.preventDefault();
+      setKeyboard(true);
+      paint(c);
+    }
+  };
+  const at = Math.min(cursor, image.pixels.length - 1);
 
   return (
     <div className="space-y-4">
@@ -159,8 +182,14 @@ function PixelEditor() {
       </div>
       <div className="flex flex-wrap items-start gap-6">
         <div
-          role="img"
-          aria-label={`Pixel editor, ${image.width} by ${image.height}. Click or drag to paint.`}
+          role="application"
+          tabIndex={0}
+          aria-roledescription="pixel editor"
+          aria-label={`Pixel editor, ${image.width} by ${image.height}. Click or drag to paint, or use the arrow keys and press Space to paint.`}
+          aria-describedby="pixel-cursor"
+          onKeyDown={onKey}
+          onFocus={() => setKeyboard(true)}
+          onBlur={() => setKeyboard(false)}
           onPointerDown={(e) => {
             painting.current = true;
             e.currentTarget.setPointerCapture(e.pointerId);
@@ -172,9 +201,16 @@ function PixelEditor() {
           style={{ gridTemplateColumns: `repeat(${image.width}, ${cell}px)`, width: cell * image.width }}
         >
           {image.pixels.map((p, i) => (
-            <div key={i} style={{ background: hex(p), height: cell }} className={image.width <= 16 ? 'border-r border-b border-[var(--line)]' : ''} />
+            <div
+              key={i}
+              style={{ background: hex(p), height: cell }}
+              className={`${image.width <= 16 ? 'border-r border-b border-[var(--line)]' : ''} ${keyboard && i === at ? 'relative z-10 outline-3 outline-offset-[-3px] outline-[var(--focus)]' : ''}`}
+            />
           ))}
         </div>
+        <p id="pixel-cursor" className="sr-only" aria-live="polite">
+          {keyboard ? `Row ${Math.floor(at / image.width) + 1}, column ${(at % image.width) + 1}: ${hex(image.pixels[at] ?? 0)}` : ''}
+        </p>
         <div className="space-y-2">
           <button type="button" onClick={() => setImage(blank(image.width))} className="rounded-md border border-line px-3 py-1.5 text-sm">
             Clear

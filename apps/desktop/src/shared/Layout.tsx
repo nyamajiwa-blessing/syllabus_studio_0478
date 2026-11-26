@@ -11,7 +11,7 @@ export function Layout({ children }: { children: ReactNode }) {
   const { theme, setTheme, navigate, route } = useApp();
   const profile = useActiveProfile();
 
-  const navButton = (label: string, target: 'home' | 'progress' | 'profiles') => (
+  const navButton = (label: string, target: 'home' | 'progress' | 'profiles' | 'teacher') => (
     <button
       type="button"
       onClick={() => navigate({ screen: target })}
@@ -42,6 +42,7 @@ export function Layout({ children }: { children: ReactNode }) {
         )}
 
         <div className="ml-auto flex items-center gap-3">
+          {navButton('Teacher', 'teacher')}
           {profile && (
             <span className="text-sm text-muted">
               <span className="font-semibold text-fg">{profile.name}</span>

@@ -1,4 +1,5 @@
 import pack from '@ss/content/logic-problems.json';
+import { importedItems, withImported } from '../../platform/content';
 import {
   addGate,
   emptyCircuit,
@@ -26,7 +27,10 @@ import { TruthTableView } from './TruthTableView';
 
 const parsed = validateContentPack(pack);
 if (!parsed.ok) throw new Error(`Bundled logic problems are invalid: ${parsed.errors.join('; ')}`);
-export const LOGIC_PROBLEMS = parsed.pack.items.flatMap((i) => (i.kind === 'logic-problem' ? [i] : []));
+export const LOGIC_PROBLEMS = withImported(
+  parsed.pack.items.flatMap((i) => (i.kind === 'logic-problem' ? [i] : [])),
+  importedItems('logic-problem'),
+);
 
 export const REPRESENTATIONS: { value: Representation; label: string }[] = [
   { value: 'statement', label: 'Problem statement' },

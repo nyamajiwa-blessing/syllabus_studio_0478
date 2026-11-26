@@ -136,7 +136,7 @@ export function PseudocodeEditor(props: Props) {
           linter(null),
           currentLineField,
           readOnly.current.of(EditorState.readOnly.of(false)),
-          EditorView.contentAttributes.of({ 'aria-label': 'Pseudocode editor', spellcheck: 'false' }),
+          EditorView.contentAttributes.of({ 'aria-label': 'Pseudocode editor', spellcheck: 'false', tabindex: '0' }),
           EditorView.updateListener.of((u) => {
             if (u.docChanged) latest.current.onChange(u.state.doc.toString());
           }),

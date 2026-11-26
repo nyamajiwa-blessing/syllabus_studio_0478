@@ -37,6 +37,8 @@ export interface Mastery {
 export interface ProgressStore {
   record(attempt: NewAttempt): Promise<void>;
   attempts(profileId: string): Promise<Attempt[]>;
+  /** Every learner's attempts on this computer, oldest first (for the teacher's export). */
+  allAttempts(): Promise<Attempt[]>;
   deleteForProfile(profileId: string): Promise<void>;
 }
 
@@ -93,23 +95,30 @@ async function openSqliteStore(): Promise<ProgressStore> {
         'SELECT * FROM attempts WHERE profile_id = $1 ORDER BY created_at',
         [profileId],
       );
-      return rows.map((r) => ({
-        id: r.id,
-        profileId: r.profile_id,
-        moduleId: r.module_id,
-        syllabusRef: r.syllabus_ref,
-        mode: r.mode,
-        generatorId: r.generator_id,
-        seed: r.seed,
-        score: r.score,
-        maxScore: r.max_score,
-        durationMs: r.duration_ms,
-        createdAt: r.created_at,
-      }));
+      return rows.map(fromRow);
+    },
+    async allAttempts() {
+      return (await db.select<AttemptRow[]>('SELECT * FROM attempts ORDER BY created_at')).map(fromRow);
     },
     async deleteForProfile(profileId) {
       await db.execute('DELETE FROM attempts WHERE profile_id = $1', [profileId]);
     },
+  };
+}
+
+function fromRow(r: AttemptRow): Attempt {
+  return {
+    id: r.id,
+    profileId: r.profile_id,
+    moduleId: r.module_id,
+    syllabusRef: r.syllabus_ref,
+    mode: r.mode,
+    generatorId: r.generator_id,
+    seed: r.seed,
+    score: r.score,
+    maxScore: r.max_score,
+    durationMs: r.duration_ms,
+    createdAt: r.created_at,
   };
 }
 
@@ -122,6 +131,9 @@ export function createMemoryStore(): ProgressStore {
     },
     async attempts(profileId) {
       return rows.filter((r) => r.profileId === profileId);
+    },
+    async allAttempts() {
+      return [...rows];
     },
     async deleteForProfile(profileId) {
       for (let i = rows.length - 1; i >= 0; i--) if (rows[i]?.profileId === profileId) rows.splice(i, 1);

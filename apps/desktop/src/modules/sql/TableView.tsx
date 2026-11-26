@@ -17,7 +17,7 @@ export function TableView({ table, showTypes = true, showKey = true, maxHeight }
         <span key={f.name}>
           {f.name}
           {showKey && f.name === table.primaryKey && (
-            <span className="ml-1 rounded bg-warn/20 px-1 font-sans text-xs text-warn" title="Primary key">
+            <span className="ml-1 rounded border border-warn/60 px-1 font-sans text-xs text-warn" title="Primary key">
               key
             </span>
           )}

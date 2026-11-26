@@ -2,6 +2,7 @@ import { CHECKSUM_METHODS, echoCheck, findChecksumMethod, textBytes, type EchoRe
 import { createRng } from '@ss/question-engine';
 import { useEffect, useState } from 'react';
 import { openStore } from '../../platform/kv';
+import { useSettingsLocked } from '../../platform/teacher';
 import { SyllabusBadge } from '../../shared/SyllabusBadge';
 
 const SETTINGS = 'settings.json';
@@ -26,6 +27,7 @@ function ChecksumLab() {
   const [interference, setInterference] = useState(false);
   const [sent, setSent] = useState<{ received: number[] } | null>(null);
   const [n, setN] = useState(0);
+  const locked = useSettingsLocked();
   const method = findChecksumMethod(methodId);
   const bytes = textBytes(text);
   const sum = method.compute(bytes);
@@ -67,8 +69,8 @@ function ChecksumLab() {
         Checksum <SyllabusBadge refs={['2.2.2']} />
       </h3>
       <label className="flex flex-col gap-1">
-        <span className="text-sm font-medium">Checksum method (teachers: pick the one your class uses; it is remembered on this computer)</span>
-        <select value={methodId} onChange={(e) => chooseMethod(e.target.value)} className="max-w-xl rounded-md border border-line bg-surface px-2 py-1">
+        <span className="text-sm font-medium">Checksum method {locked ? '(set by your teacher)' : '(teachers: pick the one your class uses; it is remembered on this computer)'}</span>
+        <select disabled={locked} value={methodId} onChange={(e) => chooseMethod(e.target.value)} className="max-w-xl rounded-md border border-line bg-surface px-2 py-1">
           {CHECKSUM_METHODS.map((m) => (
             <option key={m.id} value={m.id}>
               {m.name}

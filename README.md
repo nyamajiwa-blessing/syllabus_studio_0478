@@ -20,7 +20,7 @@ packages/number-engine   Number conversions with working, binary addition, shift
 packages/sql-engine      The 0478 SQL subset: parser, executor, clause-by-clause marking, generators
 packages/validation-engine Validation checks, pseudocode export, test data, check digits, generators
 content/                 Bundled content packs (JSON), e.g. trace programs and planted-bug programs
-docs/                    Plan, content-pack schema
+docs/                    Plan, teacher guide, content-pack schema, release checklist
 .github/workflows/       CI (checks + installer builds) and tagged releases
 ```
 
@@ -45,15 +45,18 @@ Teaching logic lives in TypeScript packages under `packages/`, kept independent 
 
 ## Where data is stored
 
-Everything stays on the computer, in folders that belong to the signed-in OS user. On Windows all three files are in `%APPDATA%\org.syllabusstudio.igcse0478`. On Linux:
+Everything stays on the computer, in folders that belong to the signed-in OS user. On Windows all the files are in `%APPDATA%\org.syllabusstudio.igcse0478`. On Linux:
 
-- `settings.json`: theme (`~/.local/share/org.syllabusstudio.igcse0478`)
+- `settings.json`: theme, trace marking options, checksum method (`~/.local/share/org.syllabusstudio.igcse0478`)
 - `profiles.json`: learner profiles, name and class, no passwords (same folder)
+- `pseudocode.json`: each learner's unsaved M1 program (same folder)
+- `teacher.json`: teacher PIN (salted SHA-256 hash) and setting locks; delete it to reset a forgotten PIN (same folder)
+- `content.json`: content packs imported by a teacher (same folder)
 - `progress.db`: SQLite attempt history (`~/.config/org.syllabusstudio.igcse0478`; schema in `apps/desktop/src-tauri/migrations`)
 
 ## Releases
 
-Push a tag such as `v0.2.0`. The release workflow builds Windows and Linux installers, attaches them to a **draft** GitHub Release with a `SHA256SUMS.txt`, and waits for you to publish it. Builds are unsigned; the release notes point users to the SmartScreen "More info → Run anyway" steps.
+Follow [docs/release-checklist.md](docs/release-checklist.md), then push a tag such as `v1.0.0`. The release workflow builds Windows and Linux installers, attaches them to a **draft** GitHub Release with a `SHA256SUMS.txt`, and waits for you to publish it. Builds are unsigned; the release notes point users to the SmartScreen "More info → Run anyway" steps.
 
 ## Known limitation: Windows Application Control
 

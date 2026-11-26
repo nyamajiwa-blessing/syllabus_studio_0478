@@ -1,7 +1,8 @@
-import { lazy, Suspense, useState, type ComponentType, type LazyExoticComponent } from 'react';
-import { findModule } from '../modules/catalog';
+import { lazy, Suspense, useEffect, useState, type ComponentType, type LazyExoticComponent } from 'react';
+import { findModule, type AnyGenerator } from '../modules/catalog';
 import type { Mode } from '../platform/progress';
 import { useApp } from '../shared/app-store';
+import { authoredFor } from '../shared/authored';
 import { GeneratorChallenge } from '../shared/GeneratorChallenge';
 import { QuestionPlayer } from '../shared/QuestionPlayer';
 import { PaperBadge, SyllabusBadge } from '../shared/SyllabusBadge';
@@ -43,9 +44,26 @@ export function ModuleScreen({ moduleId }: { moduleId: string }) {
   const navigate = useApp((s) => s.navigate);
   const module = findModule(moduleId);
   const tools = TOOLS[moduleId] ?? {};
-  const generators = module?.generators ?? [];
-  const generator = generators[0];
-  const [mode, setMode] = useState<Mode>(tools.practise || generator || !tools.explore ? 'practise' : 'explore');
+  // Bundled generators, plus the teacher's imported questions for this module's syllabus references.
+  const [authored] = useState(() => (module ? authoredFor(module.syllabusRefs) : []));
+  // The module's own generators load on demand (keeps the engines out of the start-up bundle).
+  const [loaded, setLoaded] = useState<AnyGenerator[] | null>(module?.loadGenerators ? null : []);
+  useEffect(() => {
+    let cancelled = false;
+    module
+      ?.loadGenerators?.()
+      .then((g) => !cancelled && setLoaded(g))
+      .catch((e: unknown) => {
+        console.error('Could not load questions', e);
+        if (!cancelled) setLoaded([]);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [module]);
+  const generators = loaded ? [...loaded, ...authored] : null;
+  const hasQuestions = !!module?.loadGenerators || authored.length > 0;
+  const [mode, setMode] = useState<Mode>(tools.practise || hasQuestions || !tools.explore ? 'practise' : 'explore');
   const Tool = tools[mode];
 
   if (!module) return <p>Unknown module.</p>;
@@ -82,10 +100,19 @@ export function ModuleScreen({ moduleId }: { moduleId: string }) {
         {Tool ? (
           <Suspense fallback={<p className="text-muted">Loading…</p>}>
             <Tool />
+            {/* Modules with their own Practise tool show the teacher's questions underneath it. */}
+            {mode === 'practise' && authored.length > 0 && (
+              <section aria-label="Your teacher’s questions" className="mt-6 space-y-2 border-t border-line pt-4">
+                <h2 className="text-lg font-semibold">Your teacher’s questions</h2>
+                <QuestionPlayer moduleId={module.id} generators={authored} />
+              </section>
+            )}
           </Suspense>
-        ) : mode === 'practise' && generator ? (
+        ) : hasQuestions && mode !== 'explore' && !generators ? (
+          <p className="text-muted">Loading…</p>
+        ) : mode === 'practise' && generators?.length ? (
           <QuestionPlayer moduleId={module.id} generators={generators} />
-        ) : mode === 'challenge' && generator ? (
+        ) : mode === 'challenge' && generators?.length ? (
           <GeneratorChallenge moduleId={module.id} generators={generators} />
         ) : (
           <Placeholder phase={module.phase} />

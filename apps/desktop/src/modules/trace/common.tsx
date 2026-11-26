@@ -1,12 +1,13 @@
 import { DEFAULT_MARK_OPTIONS, type MarkOptions } from '@ss/trace-engine';
 import { useEffect, useState } from 'react';
 import { openStore } from '../../platform/kv';
+import { useSettingsLocked } from '../../platform/teacher';
 import { recordAttempt as recordShared } from '../../shared/attempts';
 
 const SETTINGS = 'settings.json';
 const MARK_OPTIONS_KEY = 'trace.markOptions';
 
-/** Marking leniency, saved on this computer. (Teacher mode will lock these in a later phase.) */
+/** Marking leniency, saved on this computer. A teacher can lock it (Teacher → Settings). */
 export function useMarkOptions(): [MarkOptions, (o: MarkOptions) => void] {
   const [options, setOptions] = useState<MarkOptions>(DEFAULT_MARK_OPTIONS);
   useEffect(() => {
@@ -29,10 +30,11 @@ export function useMarkOptions(): [MarkOptions, (o: MarkOptions) => void] {
 }
 
 export function MarkOptionsControls({ options, onChange }: { options: MarkOptions; onChange(o: MarkOptions): void }) {
+  const locked = useSettingsLocked();
   return (
     <details className="text-sm">
-      <summary className="cursor-pointer text-muted">Marking options</summary>
-      <div className="mt-2 space-y-1 pl-4">
+      <summary className="cursor-pointer text-muted">Marking options{locked ? ' (set by your teacher)' : ''}</summary>
+      <fieldset disabled={locked} className="mt-2 space-y-1 pl-4">
         <label className="flex items-center gap-2">
           <input
             type="checkbox"
@@ -49,7 +51,7 @@ export function MarkOptionsControls({ options, onChange }: { options: MarkOption
           />
           Accept OUTPUT one row above or below
         </label>
-      </div>
+      </fieldset>
     </details>
   );
 }

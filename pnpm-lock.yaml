@@ -399,6 +399,10 @@ importers:
         version: 5.1.1(@types/node@24.19.2)(vite@8.3.8(@types/node@24.19.2)(jiti@2.7.0))
 
   packages/pseudocode-engine:
+    dependencies:
+      '@ss/question-engine':
+        specifier: workspace:*
+        version: link:../question-engine
     devDependencies:
       typescript:
         specifier: ~6.0.3

@@ -1,6 +1,6 @@
 [package]
 name = "syllabus-studio-0478"
-version = "0.2.0"
+version = "1.0.0"
 description = "Interactive learning tools for Cambridge IGCSE Computer Science 0478"
 edition = "2021"
 rust-version = "1.85"
@@ -15,6 +15,7 @@ tauri-build = { version = "2", features = [] }
 
 [dependencies]
 tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
 tauri-plugin-log = "2"
 tauri-plugin-sql = { version = "2", features = ["sqlite"] }
 tauri-plugin-store = "2"

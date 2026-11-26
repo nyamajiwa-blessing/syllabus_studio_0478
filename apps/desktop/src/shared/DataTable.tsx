@@ -20,7 +20,8 @@ export function DataTable({
   return (
     <div className="space-y-1">
       {caption && <p className="text-sm font-semibold">{caption}</p>}
-      <div className="overflow-auto rounded-md border border-line" style={{ maxHeight }}>
+      {/* Focusable, so keyboard users can scroll a long or wide table. */}
+      <div tabIndex={0} role="region" aria-label={typeof caption === 'string' ? caption : 'Table'} className="overflow-auto rounded-md border border-line" style={{ maxHeight }}>
         <table className="w-full border-collapse font-code text-sm">
           <thead className="sticky top-0 bg-surface-2">
             <tr>
