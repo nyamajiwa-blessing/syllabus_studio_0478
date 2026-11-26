@@ -1,4 +1,5 @@
 import type { AnswerPart, Question, QuestionResponse } from '@ss/question-engine';
+import { DataTable } from './DataTable';
 
 const SINGLE: AnswerPart = { id: 'answer', label: 'Your answer', kind: 'text' };
 
@@ -53,6 +54,23 @@ export function AnswerInputs({
             </fieldset>
           );
         }
+        if (p.kind === 'code') {
+          return (
+            <label key={p.id} htmlFor={id} className="flex flex-col gap-1">
+              <span className="text-sm font-medium">{p.label}</span>
+              <textarea
+                id={id}
+                value={values[p.id] ?? ''}
+                onChange={(e) => set(e.target.value)}
+                disabled={disabled}
+                rows={5}
+                spellCheck={false}
+                autoComplete="off"
+                className="min-w-0 rounded-md border border-line bg-bg px-3 py-2 font-code text-base"
+              />
+            </label>
+          );
+        }
         return (
           <label key={p.id} htmlFor={id} className="flex flex-col gap-1">
             <span className={question.parts ? 'text-sm font-medium' : 'sr-only'}>{p.label}</span>
@@ -77,6 +95,7 @@ export function QuestionText({ question }: { question: Question }) {
     <>
       <p className="text-lg">{question.prompt}</p>
       {question.display && <pre className="w-fit rounded-md bg-surface-2 px-4 py-2 font-code text-xl leading-relaxed">{question.display}</pre>}
+      {question.tables?.map((t, i) => <DataTable key={i} caption={t.caption} columns={t.columns} rows={t.rows} maxHeight="14rem" />)}
     </>
   );
 }

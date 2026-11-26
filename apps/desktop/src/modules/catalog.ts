@@ -1,5 +1,6 @@
 import { NUMBER_GENERATORS } from '@ss/number-engine';
 import type { Generator } from '@ss/question-engine';
+import { SQL_GENERATORS } from './sql/content';
 import type { Mode } from '../platform/progress';
 
 export type Paper = 1 | 2;
@@ -94,7 +95,8 @@ export const MODULES: readonly ModuleInfo[] = [
     paper: 2,
     syllabusRefs: ['9.1', '9.2', '9.3', '9.4'],
     phase: 5,
-    generators: [],
+    generators: SQL_GENERATORS,
+    tools: ['explore', 'practise'],
   },
   {
     id: 'validation',

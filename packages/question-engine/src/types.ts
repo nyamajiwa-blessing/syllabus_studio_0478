@@ -20,9 +20,17 @@ export interface MarkPoint {
 export interface AnswerPart {
   id: string;
   label: string;
-  kind: 'text' | 'choice';
+  /** 'code': a multi-line, fixed-width box (e.g. for SQL). */
+  kind: 'text' | 'choice' | 'code';
   /** Choices, for kind 'choice'. */
   options?: string[];
+}
+
+/** A table shown with a question (e.g. the data an SQL query runs on). */
+export interface TableDisplay {
+  caption?: string;
+  columns: string[];
+  rows: string[][];
 }
 
 /** A learner's answer: one string, or one string per part for multi-part questions. */
@@ -38,6 +46,8 @@ export interface Question<Expected = unknown> {
   parts?: AnswerPart[];
   /** Fixed-width text shown under the prompt, e.g. binary numbers set out for column addition. */
   display?: string;
+  /** Tables to show with the question. */
+  tables?: TableDisplay[];
   /** Generator-specific data the UI needs to render the question. */
   inputs: Record<string, unknown>;
   expected: Expected;

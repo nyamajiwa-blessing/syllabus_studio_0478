@@ -26,6 +26,10 @@ const TOOLS: Record<string, Partial<Record<Mode, LazyExoticComponent<ComponentTy
     challenge: lazy(() => import('../modules/logic/LogicChallenge')),
   },
   numbers: { explore: lazy(() => import('../modules/numbers/NumbersExplore')) },
+  sql: {
+    explore: lazy(() => import('../modules/sql/SqlExplore')),
+    practise: lazy(() => import('../modules/sql/SqlPractise')),
+  },
 };
 
 export function ModuleScreen({ moduleId }: { moduleId: string }) {

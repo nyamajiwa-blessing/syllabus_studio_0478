@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 1,
+  "id": "syllabus-studio.sql-datasets",
+  "title": "SQL datasets",
+  "version": "1.0.0",
+  "author": "SyllabusStudio-0478",
+  "description": "Single-table databases for the SQL Sandbox (9.1–9.4). Dates are written YYYY-MM-DD.",
+  "syllabus": "0478 2026-2028 v6",
+  "items": [
+    {
+      "kind": "sql-dataset",
+      "id": "library-books",
+      "syllabusRefs": ["9.1", "9.4"],
+      "description": "A school library stores details of its books: a book ID, the title, the author, the genre, the number of pages, the price, whether the book is available to borrow, and the date it was published.",
+      "tableName": "Books",
+      "fields": [
+        { "name": "BookID", "type": "text" },
+        { "name": "Title", "type": "text" },
+        { "name": "Author", "type": "text" },
+        { "name": "Genre", "type": "text" },
+        { "name": "Pages", "type": "integer" },
+        { "name": "Price", "type": "real" },
+        { "name": "Available", "type": "boolean" },
+        { "name": "Published", "type": "date/time" }
+      ],
+      "primaryKey": "BookID",
+      "rows": [
+        ["B001", "The Silent Orbit", "A. Mensah", "Science Fiction", 342, 8.99, true, "2019-03-14"],
+        ["B002", "River of Glass", "L. Okafor", "Fiction", 256, 7.5, true, "2016-09-01"],
+        ["B003", "Codebreakers", "S. Patel", "History", 410, 12.99, false, "2012-05-20"],
+        ["B004", "Midnight Garden", "H. Clarke", "Fiction", 198, 6.99, true, "2021-02-11"],
+        ["B005", "The Last Lighthouse", "M. Rossi", "Mystery", 305, 8.5, false, "2018-10-30"],
+        ["B006", "Algorithms for Everyone", "J. Kim", "Computing", 520, 19.99, true, "2020-01-15"],
+        ["B007", "Storm Chasers", "A. Mensah", "Adventure", 288, 7.99, true, "2015-06-22"],
+        ["B008", "The Copper Key", "R. Novak", "Mystery", 176, 5.99, true, "2022-08-05"],
+        ["B009", "Echoes of Rome", "S. Patel", "History", 384, 11.5, true, "2014-11-18"],
+        ["B010", "Pixel Kingdom", "T. Adeyemi", "Science Fiction", 412, 9.99, false, "2023-04-27"],
+        ["B011", "Small Brave Things", "L. Okafor", "Fiction", 224, 6.5, true, "2017-03-09"],
+        ["B012", "Learn to Code in Python", "J. Kim", "Computing", 368, 15.0, false, "2021-09-16"],
+        ["B013", "The Hidden Valley", "M. Rossi", "Adventure", 330, 8.25, true, "2019-12-02"],
+        ["B014", "Night of the Comet", "H. Clarke", "Science Fiction", 264, 7.25, true, "2013-07-28"]
+      ]
+    },
+    {
+      "kind": "sql-dataset",
+      "id": "sports-results",
+      "syllabusRefs": ["9.1", "9.4"],
+      "description": "A school records the results of its sports day running races: a result ID, the runner's name, their house (R, B, G or Y), the event, their time in seconds, the points they won for their house, their school year, and the date of the race.",
+      "tableName": "Results",
+      "fields": [
+        { "name": "ResultID", "type": "text" },
+        { "name": "Runner", "type": "text" },
+        { "name": "House", "type": "character" },
+        { "name": "Event", "type": "text" },
+        { "name": "Time", "type": "real" },
+        { "name": "Points", "type": "integer" },
+        { "name": "Year", "type": "integer" },
+        { "name": "RaceDate", "type": "date/time" }
+      ],
+      "primaryKey": "ResultID",
+      "rows": [
+        ["R01", "Amara Bello", "R", "100m", 13.2, 8, 10, "2026-06-18"],
+        ["R02", "Ben Cho", "B", "100m", 12.9, 10, 11, "2026-06-18"],
+        ["R03", "Chloe Diaz", "G", "100m", 13.8, 6, 9, "2026-06-18"],
+        ["R04", "Dev Gupta", "Y", "100m", 14.1, 4, 9, "2026-06-18"],
+        ["R05", "Ella Fox", "R", "200m", 27.5, 10, 11, "2026-06-18"],
+        ["R06", "Finn Hart", "G", "200m", 28.9, 6, 10, "2026-06-18"],
+        ["R07", "Grace Ito", "B", "200m", 28.1, 8, 10, "2026-06-18"],
+        ["R08", "Hugo Lane", "Y", "200m", 30.4, 4, 9, "2026-06-18"],
+        ["R09", "Isla Moss", "B", "400m", 62.3, 10, 11, "2026-06-19"],
+        ["R10", "Jay Nair", "R", "400m", 65.0, 6, 10, "2026-06-19"],
+        ["R11", "Kai Owen", "G", "400m", 63.7, 8, 11, "2026-06-19"],
+        ["R12", "Lara Peng", "Y", "400m", 68.2, 4, 9, "2026-06-19"],
+        ["R13", "Milo Reed", "B", "100m", 13.5, 0, 9, "2026-06-19"],
+        ["R14", "Nia Shaw", "G", "200m", 29.6, 0, 11, "2026-06-19"]
+      ]
+    },
+    {
+      "kind": "sql-dataset",
+      "id": "school-shop",
+      "syllabusRefs": ["9.1", "9.4"],
+      "description": "The school shop stores details of the items it sells: an item code, the item name, its category, its price, how many are in stock, and whether it needs reordering.",
+      "tableName": "Shop",
+      "fields": [
+        { "name": "ItemCode", "type": "text" },
+        { "name": "ItemName", "type": "text" },
+        { "name": "Category", "type": "text" },
+        { "name": "Price", "type": "real" },
+        { "name": "Stock", "type": "integer" },
+        { "name": "Reorder", "type": "boolean" }
+      ],
+      "primaryKey": "ItemCode",
+      "rows": [
+        ["S100", "Ruler", "Stationery", 0.5, 120, false],
+        ["S101", "Pencil", "Stationery", 0.25, 300, false],
+        ["S102", "Calculator", "Stationery", 8.99, 6, true],
+        ["S103", "Geometry Set", "Stationery", 3.5, 15, false],
+        ["S104", "Notebook", "Stationery", 1.2, 8, true],
+        ["S200", "Water Bottle", "Drinks", 1.0, 40, false],
+        ["S201", "Orange Juice", "Drinks", 0.8, 5, true],
+        ["S202", "Milk", "Drinks", 0.6, 24, false],
+        ["S300", "Apple", "Snacks", 0.4, 60, false],
+        ["S301", "Cereal Bar", "Snacks", 0.7, 3, true],
+        ["S302", "Crackers", "Snacks", 0.9, 18, false],
+        ["S400", "Tie", "Uniform", 6.5, 12, false],
+        ["S401", "PE Shirt", "Uniform", 12.0, 2, true],
+        ["S402", "Jumper", "Uniform", 18.5, 9, false]
+      ]
+    },
+    {
+      "kind": "sql-dataset",
+      "id": "club-members",
+      "syllabusRefs": ["9.1", "9.2", "9.3"],
+      "description": "A sports club stores details of its members: a member ID, first name, surname, membership type (J = junior, A = adult, S = senior), the date they joined, their phone number, whether they have paid this year, and how many visits they have made.",
+      "tableName": "Members",
+      "fields": [
+        { "name": "MemberID", "type": "text" },
+        { "name": "FirstName", "type": "text" },
+        { "name": "Surname", "type": "text" },
+        { "name": "MemberType", "type": "character" },
+        { "name": "DateJoined", "type": "date/time" },
+        { "name": "Phone", "type": "text" },
+        { "name": "PaidUp", "type": "boolean" },
+        { "name": "Visits", "type": "integer" }
+      ],
+      "primaryKey": "MemberID",
+      "rows": [
+        ["M0001", "Sam", "Taylor", "A", "2019-04-02", "07700 900101", true, 54],
+        ["M0002", "Ava", "Taylor", "J", "2021-09-12", "07700 900101", true, 31],
+        ["M0003", "Omar", "Haddad", "S", "2015-01-20", "07700 900245", false, 12],
+        ["M0004", "Priya", "Nair", "A", "2023-03-05", "07700 900388", true, 8],
+        ["M0005", "Leo", "Brown", "J", "2024-06-30", "07700 900412", false, 3],
+        ["M0006", "Sam", "Wood", "A", "2018-11-14", "07700 900577", true, 77],
+        ["M0007", "Mia", "Chen", "S", "2016-02-08", "07700 900623", true, 40],
+        ["M0008", "Noah", "Brown", "A", "2022-07-19", "07700 900412", true, 15]
+      ]
+    },
+    {
+      "kind": "sql-dataset",
+      "id": "vet-pets",
+      "syllabusRefs": ["9.1", "9.2", "9.3"],
+      "description": "A vet stores details of the pets it treats: a pet number, the pet's name, its species, its weight in kg, whether it has been vaccinated, its date of birth, and the owner's phone number.",
+      "tableName": "Pets",
+      "fields": [
+        { "name": "PetNumber", "type": "integer" },
+        { "name": "PetName", "type": "text" },
+        { "name": "Species", "type": "text" },
+        { "name": "Weight", "type": "real" },
+        { "name": "Vaccinated", "type": "boolean" },
+        { "name": "BirthDate", "type": "date/time" },
+        { "name": "OwnerPhone", "type": "text" }
+      ],
+      "primaryKey": "PetNumber",
+      "rows": [
+        [101, "Biscuit", "Dog", 12.4, true, "2020-05-11", "07700 900711"],
+        [102, "Luna", "Cat", 4.1, true, "2019-08-23", "07700 900722"],
+        [103, "Pepper", "Rabbit", 2.3, false, "2023-02-14", "07700 900711"],
+        [104, "Max", "Dog", 30.2, true, "2017-12-01", "07700 900733"],
+        [105, "Luna", "Dog", 8.7, false, "2022-10-09", "07700 900744"],
+        [106, "Coco", "Parrot", 0.4, true, "2015-04-18", "07700 900755"],
+        [107, "Shadow", "Cat", 5.6, true, "2021-07-30", "07700 900722"],
+        [108, "Nibbles", "Hamster", 0.1, false, "2024-01-05", "07700 900766"]
+      ]
+    }
+  ]
+}

@@ -5,6 +5,7 @@
   "description": "Bundled content packs for SyllabusStudio-0478 (see docs/content-pack-schema.md)",
   "exports": {
     "./trace-tables.json": "./packs/trace-tables.json",
-    "./logic-problems.json": "./packs/logic-problems.json"
+    "./logic-problems.json": "./packs/logic-problems.json",
+    "./sql-datasets.json": "./packs/sql-datasets.json"
   }
 }

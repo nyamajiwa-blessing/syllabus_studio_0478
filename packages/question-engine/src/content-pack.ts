@@ -78,6 +78,8 @@ export const sqlDatasetSchema = z
   .object({
     ...base,
     kind: z.literal('sql-dataset'),
+    /** What the table stores, e.g. for table-design tasks. */
+    description: z.string().optional(),
     tableName: z.string().regex(/^[A-Za-z][A-Za-z0-9]*$/, 'Table names use letters and digits only'),
     fields: z
       .array(z.object({ name: z.string().regex(/^[A-Za-z][A-Za-z0-9]*$/), type: sqlFieldTypeSchema }))
@@ -161,6 +163,8 @@ export type ContentPack = z.infer<typeof contentPackSchema>;
 export type ContentItem = z.infer<typeof contentItemSchema>;
 export type TraceProgram = z.infer<typeof traceProgramSchema>;
 export type BugProgram = z.infer<typeof bugProgramSchema>;
+export type SqlDataset = z.infer<typeof sqlDatasetSchema>;
+export type SqlFieldType = z.infer<typeof sqlFieldTypeSchema>;
 
 export type ParseResult =
   | { ok: true; pack: ContentPack }

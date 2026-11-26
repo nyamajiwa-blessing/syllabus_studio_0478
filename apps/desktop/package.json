@@ -24,6 +24,7 @@
     "@ss/number-engine": "workspace:*",
     "@ss/pseudocode-engine": "workspace:*",
     "@ss/question-engine": "workspace:*",
+    "@ss/sql-engine": "workspace:*",
     "@ss/trace-engine": "workspace:*",
     "@tauri-apps/api": "^2.12.5",
     "@tauri-apps/plugin-log": "^2.10.2",

@@ -242,6 +242,9 @@ importers:
       '@ss/question-engine':
         specifier: workspace:*
         version: link:../../packages/question-engine
+      '@ss/sql-engine':
+        specifier: workspace:*
+        version: link:../../packages/sql-engine
       '@ss/trace-engine':
         specifier: workspace:*
         version: link:../../packages/trace-engine
@@ -350,6 +353,25 @@ importers:
         specifier: ^4.6.7
         version: 4.6.7
     devDependencies:
+      typescript:
+        specifier: ~6.0.3
+        version: 6.0.3
+      vitest:
+        specifier: ^5.0.0
+        version: 5.1.1(@types/node@24.19.2)(vite@8.3.8(@types/node@24.19.2)(jiti@2.7.0))
+
+  packages/sql-engine:
+    dependencies:
+      '@ss/question-engine':
+        specifier: workspace:*
+        version: link:../question-engine
+    devDependencies:
+      '@ss/content':
+        specifier: workspace:*
+        version: link:../../content
+      fast-check:
+        specifier: ^4.0.0
+        version: 4.11.0
       typescript:
         specifier: ~6.0.3
         version: 6.0.3

@@ -1,0 +1,23 @@
+{
+  "name": "@ss/sql-engine",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "description": "The 0478 SQL subset (9.1–9.4): parser, executor, clause-by-clause marking and question generators",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@ss/question-engine": "workspace:*"
+  },
+  "devDependencies": {
+    "@ss/content": "workspace:*",
+    "fast-check": "^4.0.0",
+    "typescript": "~6.0.3",
+    "vitest": "^5.0.0"
+  }
+}
