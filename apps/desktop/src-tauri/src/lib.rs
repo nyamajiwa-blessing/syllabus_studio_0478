@@ -63,9 +63,13 @@ async fn open_text_file(
     let path = chosen.into_path().map_err(|e| e.to_string())?;
     let size = std::fs::metadata(&path).map_err(|e| e.to_string())?.len();
     if size > MAX_OPEN_BYTES {
-        return Err(format!("The file is too large ({size} bytes). Content packs are at most 5 MiB."));
+        return Err(format!(
+            "The file is too large ({size} bytes). Content packs are at most 5 MiB."
+        ));
     }
-    std::fs::read_to_string(&path).map(Some).map_err(|e| format!("Could not read the file: {e}"))
+    std::fs::read_to_string(&path)
+        .map(Some)
+        .map_err(|e| format!("Could not read the file: {e}"))
 }
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
